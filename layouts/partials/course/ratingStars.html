@@ -1,20 +1,20 @@
 {{ with . }}
 <div class="bundle-rating-star-container">
-  {{ $fullStars := (math.Floor .) }}
+  {{ $fullStars := math.Floor . }}
   {{ range seq $fullStars }}
-    <span class="bi bi-star-fill bundle-rating-star"></span>
+    <svg class="bi bundle-rating-star" aria-hidden="true"><use href="#bi-star-fill"/></svg>
   {{ end }}
 
-  {{ $halfStars := (math.Ceil (sub . $fullStars)) }}
+  {{ $halfStars := math.Ceil (sub . $fullStars) }}
   {{ if $halfStars }}
-    <span class="bi bi-star-half bundle-rating-star"></span>
+    <svg class="bi bundle-rating-star" aria-hidden="true"><use href="#bi-star-half"/></svg>
   {{ end }}
 
-  {{ $emptyStars := (sub 5 (add $fullStars $halfStars)) }}
+  {{ $emptyStars := sub 5 (add $fullStars $halfStars) }}
   {{ range seq $emptyStars }}
-    <span class="bi bi-star bundle-rating-star"></span>
+    <svg class="bi bundle-rating-star" aria-hidden="true"><use href="#bi-star"/></svg>
   {{ end }}
 
-  (<b>{{.}}</b>)
+  (<b>{{ . }}</b>)
 </div>
 {{ end }}

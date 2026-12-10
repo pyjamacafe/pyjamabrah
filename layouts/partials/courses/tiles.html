@@ -25,13 +25,21 @@
       <div class="bundle-landing-subtitle">{{ "Content curated by the Pyjamacafe Team. Learning tracks that are included in `Master Embedded Systems`, but also made available as individual learning tracks." | markdownify }}</div>
     </div>
     <div class="bundle-course-collection-container">
+      {{ $coreIdx := 0 }}
       {{ range sort $CoreCourses "weight" }}
         {{ if .sell }}
           {{- $href := index $urlBySource .id | default (printf "/%s/" .id) -}}
           <a class="bundle-course-card-showcase" href="{{ $href }}">
             <div class="bundle-course-card-cover">
-              {{ partial "img.html" (dict "src" .cover "alt" .title "width" 640) }}
+              {{ partial "img.html" (dict
+                "src" .cover
+                "alt" .title
+                "width" 640
+                "eager" (lt $coreIdx 4)
+                "priority" (cond (eq $coreIdx 0) "high" "")
+              ) }}
             </div>
+            {{ $coreIdx = add $coreIdx 1 }}
             <div class="bundle-course-card-title">{{ .title | markdownify }}</div>
             <div class="bundle-course-card-description">{{ .subtitle | markdownify }}</div>
             {{ with .introduction }}

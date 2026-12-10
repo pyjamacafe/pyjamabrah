@@ -33,13 +33,13 @@
           <div class="bundle-landing-instructor-bio-links-container">
             {{ if $instructor.links }}
               {{ if $instructor.links.linkedin }}
-                <a class="bundle-landing-instructor-bio-links" href="{{ $instructor.links.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $instructor.name }} LinkedIn"><i class="bi bi-linkedin"></i></a>
+                <a class="bundle-landing-instructor-bio-links" href="{{ $instructor.links.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $instructor.name }} LinkedIn"><svg class="bi" aria-hidden="true"><use href="#bi-linkedin"/></svg></a>
               {{ end }}
               {{ if $instructor.links.x }}
-                <a class="bundle-landing-instructor-bio-links" href="{{ $instructor.links.x }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $instructor.name }} X"><i class="bi bi-twitter-x"></i></a>
+                <a class="bundle-landing-instructor-bio-links" href="{{ $instructor.links.x }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $instructor.name }} X"><svg class="bi" aria-hidden="true"><use href="#bi-twitter-x"/></svg></a>
               {{ end }}
               {{ if $instructor.links.youtube }}
-                <a class="bundle-landing-instructor-bio-links" href="{{ $instructor.links.youtube }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $instructor.name }} YouTube"><i class="bi bi-youtube"></i></a>
+                <a class="bundle-landing-instructor-bio-links" href="{{ $instructor.links.youtube }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $instructor.name }} YouTube"><svg class="bi" aria-hidden="true"><use href="#bi-youtube"/></svg></a>
               {{ end }}
             {{ end }}
           </div>

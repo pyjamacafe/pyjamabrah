@@ -27,15 +27,6 @@
 {{- end -}}
 {{- $hasMath := or .Params.math (.Store.Get "hasMath") -}}
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-TZHQ8TM7S2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-TZHQ8TM7S2');
-</script>
-
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="canonical" href="{{ .Permalink }}" />
@@ -76,14 +67,14 @@
   <title>{{ .Title }} | {{ .Site.Title }}</title>
 {{- end }}
 
-<!-- Preload primary font -->
+<!-- Preload all 3 above-the-fold Zed Mono weights to prevent font-swap CLS -->
 <link rel="preload" as="font" type="font/woff2" href="{{ "fonts/ZedMono-Regular.woff2" | relURL }}" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="{{ "fonts/ZedMono-Medium.woff2" | relURL }}" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="{{ "fonts/ZedMono-Bold.woff2" | relURL }}" crossorigin />
 
 <!-- Core bundled, minified, fingerprinted stylesheet -->
 {{- $coreCSS := partialCached "css-core.html" . -}}
 <link rel="stylesheet" href="{{ $coreCSS.RelPermalink }}" integrity="{{ $coreCSS.Data.Integrity }}" />
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 
 {{- if $hasMath }}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.19/dist/katex.min.css" integrity="sha384-7lU0muIg/i1plk7MgygDUp3/bNRA65orrBub4/OSWHECgwEsY83HaS1x3bljA/XV" crossorigin="anonymous" />
@@ -112,5 +103,5 @@
 <link rel="manifest" href="/site.webmanifest" />
 <meta name="theme-color" content="#000000" />
 <meta name="color-scheme" content="dark" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />

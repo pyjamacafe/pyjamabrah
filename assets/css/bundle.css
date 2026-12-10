@@ -255,6 +255,7 @@ div, p {
   display: grid;
   align-items: center;
   width: 100%;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border: 1px solid var(--linecolor);
   border-radius: 6px;
@@ -1334,4 +1335,25 @@ a.bundle-course-card-showcase:hover {
   background-color: transparent;
   color: var(--cafe);
   border: 1px solid var(--syntax-border);
+}
+
+/* Inline SVG icon spacing */
+.bundle-landing-icon,
+.bundle-landing-highlight > svg.bi {
+  margin-right: 0.45em;
+}
+
+.bundle-landing-general-info-container > svg.bi {
+  margin-right: 0.25em;
+}
+
+/* Skip offscreen layout/paint for large expanded curriculum & FAQ trees */
+.bundle-landing-course-details {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500px;
+}
+
+.bundle-landing-faqs {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
 }

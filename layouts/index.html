@@ -9,9 +9,9 @@
         "src" .Params.thumbnail
         "page" .
         "alt" .Title
-        "width" 640
-        "eager" (lt $i 4)
-        "priority" (cond (lt $i 4) "high" "")
+        "fill" "560x315"
+        "eager" (lt $i 6)
+        "priority" (cond (eq $i 0) "high" "")
         "deferSrc" (ge $i $batch)
         "class" (cond (ge $i $batch) "deferred-card-img" "")
       ) }}

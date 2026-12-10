@@ -50,9 +50,9 @@
       {{ end }}
 
       <div class="bundle-landing-general-info-container">
-        <span class="bi bi-exclamation-circle-fill"></span><span>Last Updated: {{$bundle.date}}</span>|
-        <span class="bi bi-globe"></span><span>{{ $bundle.language }}</span>|
-        <span class="bi bi-clock"></span><span><b>{{ $bundle.access }}</b></span> Access.
+        <svg class="bi" aria-hidden="true"><use href="#bi-exclamation-circle-fill"/></svg><span>Last Updated: {{$bundle.date}}</span>|
+        <svg class="bi" aria-hidden="true"><use href="#bi-globe"/></svg><span>{{ $bundle.language }}</span>|
+        <svg class="bi" aria-hidden="true"><use href="#bi-clock"/></svg><span><b>{{ $bundle.access }}</b></span> Access.
       </div>
 
       {{ if $bundle.highlights }}
@@ -82,9 +82,9 @@
         {{ range .section.chapters }}
           <div class="bundle-landing-course-details-dialog-section-chapter">
             {{if eq .chapter.type "file"}}
-            <span class="bi bi-file-earmark bundle-landing-icon">&nbsp;</span>
+            <svg class="bi bundle-landing-icon" aria-hidden="true"><use href="#bi-file-earmark"/></svg>
             {{ else }}
-            <span class="bi bi-play-btn bundle-landing-icon">&nbsp;</span>
+            <svg class="bi bundle-landing-icon" aria-hidden="true"><use href="#bi-play-btn"/></svg>
             {{end}}
             {{.chapter.title}}
           </div>

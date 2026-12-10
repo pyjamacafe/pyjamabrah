@@ -3,7 +3,30 @@
 }
 
 #brand .icon {
+  width: 75px;
+  height: 75px;
+  aspect-ratio: 1 / 1;
   max-height: 150px;
+}
+
+#brand .brand-title {
+  min-height: 1.2em;
+  contain: layout style;
+}
+
+#brand .brand-title a {
+  display: inline-block;
+  min-width: 11ch;
+  white-space: nowrap;
+}
+
+svg.bi {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  fill: currentColor;
+  flex-shrink: 0;
 }
 
 #brand .text {

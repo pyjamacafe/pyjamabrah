@@ -4,7 +4,7 @@
     {{ if .Site.Params.social }}
     <div id="social">
       {{ range .Site.Params.social }}
-        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }}"><i class="bi bi-{{ .name }}" aria-hidden="true"></i></a>
+        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }}"><svg class="bi" aria-hidden="true"><use href="#bi-{{ .name }}"/></svg></a>
       {{ end }}
     </div>
     {{ end }}
@@ -30,10 +30,30 @@
   </div>
 </footer>
 
-<!-- Lazy-load embeds: viewport-deferred images/iframes (data-src -> src),
-     click-to-play facade for YouTube previews, and deferred SendFox script. -->
+<!-- Lazy-load embeds, defer SendFox & gtag.js past LCP, and animate brand title without layout shifts -->
 <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TZHQ8TM7S2');
+
   (function () {
+    function loadGtag() {
+      var s = document.createElement("script");
+      s.src = "https://www.googletagmanager.com/gtag/js?id=G-TZHQ8TM7S2";
+      s.async = true;
+      document.head.appendChild(s);
+    }
+    if (document.readyState === "complete") {
+      if ("requestIdleCallback" in window) requestIdleCallback(loadGtag, { timeout: 2000 });
+      else setTimeout(loadGtag, 0);
+    } else {
+      window.addEventListener("load", function () {
+        if ("requestIdleCallback" in window) requestIdleCallback(loadGtag, { timeout: 2000 });
+        else setTimeout(loadGtag, 0);
+      }, { once: true });
+    }
+
     function activate(el) {
       var src = el.getAttribute("data-src");
       if (!src) return;
@@ -100,7 +120,7 @@
       }
     }
 
-    /* Lightweight brand title typing animation (replaces external typed.js) */
+    /* Lightweight brand title typing animation inside fixed-width inline-block (0 CLS) */
     var typedEl = document.getElementById("typed-title");
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (typedEl && !reduceMotion) {

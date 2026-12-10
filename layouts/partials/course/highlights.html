@@ -3,85 +3,85 @@
   {{ range . }}
       {{ if .courseCount }}
         <div class="bundle-landing-highlight">
-        <span class="bi bi-folder-fill">&nbsp</span><span>Collection of {{.courseCount}} Courses.</span>
+        <svg class="bi" aria-hidden="true"><use href="#bi-folder-fill"/></svg><span>Collection of {{ .courseCount }} Courses.</span>
         </div>
       {{ end }}
 
       {{ if .duration }}
         <div class="bundle-landing-highlight">
-        <span class="bi bi-play-btn">&nbsp</span><span>{{.duration}} of recorded lectures.</span>
+        <svg class="bi" aria-hidden="true"><use href="#bi-play-btn"/></svg><span>{{ .duration }} of recorded lectures.</span>
         </div>
       {{ end }}
 
       {{ if .lessonCount }}
         <div class="bundle-landing-highlight">
-        <span class="bi bi-check2-square">&nbsp</span><span>{{.lessonCount}} Lessons.</span>
+        <svg class="bi" aria-hidden="true"><use href="#bi-check2-square"/></svg><span>{{ .lessonCount }} Lessons.</span>
         </div>
       {{ end }}
 
       {{ if .emulator }}
         <div class="bundle-landing-highlight">
-        <span class="bi bi-pci-card">&nbsp</span><span>Emulator based experiments.</span>
+        <svg class="bi" aria-hidden="true"><use href="#bi-pci-card"/></svg><span>Emulator based experiments.</span>
         </div>
       {{ end }}
 
       {{ if .hardware }}
         <div class="bundle-landing-highlight">
-        <span class="bi bi-pci-card">&nbsp</span><span>Hardware based experiments.</span>
+        <svg class="bi" aria-hidden="true"><use href="#bi-pci-card"/></svg><span>Hardware based experiments.</span>
         </div>
       {{ end }}
 
       {{ if .downloadableResources }}
         <div class="bundle-landing-highlight">
-        <span class="bi bi-cloud-arrow-down">&nbsp</span><span>{{.downloadableResources}} downloadable resource.</span>
+        <svg class="bi" aria-hidden="true"><use href="#bi-cloud-arrow-down"/></svg><span>{{ .downloadableResources }} downloadable resource.</span>
         </div>
       {{ end }}
 
       {{ if .workshops }}
         <div class="bundle-landing-highlight">
-        <span class="bi bi-person-video3">&nbsp</span><span>Occasional workshops by industry experts.</span>
+        <svg class="bi" aria-hidden="true"><use href="#bi-person-video3"/></svg><span>Occasional workshops by industry experts.</span>
         </div>
       {{ end }}
 
       {{ if .certificate }}
         <div class="bundle-landing-highlight">
-        <span class="bi bi-trophy">&nbsp</span><span>Certificate on completion.</span>
+        <svg class="bi" aria-hidden="true"><use href="#bi-trophy"/></svg><span>Certificate on completion.</span>
         </div>
       {{ end }}
 
       {{ if .cheatSheet }}
         <div class="bundle-landing-highlight">
-        <span class="bi bi-card-list">&nbsp</span><span>Notes/Cheat-sheet.</span>
+        <svg class="bi" aria-hidden="true"><use href="#bi-card-list"/></svg><span>Notes/Cheat-sheet.</span>
         </div>
       {{ end }}
 
       {{ if .caseStudy }}
         <div class="bundle-landing-highlight">
-        <span class="bi bi-git">&nbsp</span><span>Case studies based on open-source code.</span>
+        <svg class="bi" aria-hidden="true"><use href="#bi-git"/></svg><span>Case studies based on open-source code.</span>
         </div>
       {{ end }}
 
       {{ if .exerciseChallenge }}
         <div class="bundle-landing-highlight">
-        <span class="bi bi-code-square">&nbsp</span><span>Exercises and Coding Challenges.</span>
+        <svg class="bi" aria-hidden="true"><use href="#bi-code-square"/></svg><span>Exercises and Coding Challenges.</span>
         </div>
       {{ end }}
 
       {{ if .projectCount }}
         <div class="bundle-landing-highlight">
-        <span class="bi bi-hammer">&nbsp</span><span>{{.projectCount}} Project implementation.</span>
+        <svg class="bi" aria-hidden="true"><use href="#bi-hammer"/></svg><span>{{ .projectCount }} Project implementation.</span>
         </div>
       {{ end }}
 
       {{ if .freeUpdates }}
         <div class="bundle-landing-highlight">
-        <span class="bi bi-emoji-sunglasses">&nbsp</span><span>Free updates to the course.</span>
+        <svg class="bi" aria-hidden="true"><use href="#bi-emoji-sunglasses"/></svg><span>Free updates to the course.</span>
         </div>
       {{ end }}
 
       {{ if .feature }}
         <div class="bundle-landing-highlight">
-        <span class="bi bi-check-circle">&nbsp</span><span>{{.feature}}</span>
+        <svg class="bi" aria-hidden="true"><use href="#bi-check-circle"/></svg><span>{{ .feature }}</span>
         </div>
       {{ end }}
   {{ end }}

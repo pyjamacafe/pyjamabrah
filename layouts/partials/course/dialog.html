@@ -46,9 +46,9 @@
         {{ range .section.chapters }}
           <div class="bundle-landing-course-details-dialog-section-chapter">
             {{if eq .chapter.type "file"}}
-            <span class="bi bi-file-earmark bundle-landing-icon">&nbsp</span>
+            <svg class="bi bundle-landing-icon" aria-hidden="true"><use href="#bi-file-earmark"/></svg>
             {{ else }}
-            <span class="bi bi-play-btn bundle-landing-icon">&nbsp</span>
+            <svg class="bi bundle-landing-icon" aria-hidden="true"><use href="#bi-play-btn"/></svg>
             {{end}}
             {{.chapter.title}}
           </div>

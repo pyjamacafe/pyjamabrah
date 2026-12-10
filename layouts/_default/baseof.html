@@ -6,6 +6,7 @@
     {{ block "head_extra" . }}{{ end }}
   </head>
   <body>
+    {{ partialCached "icons-sprite.html" . }}
     <div id="root">
       {{ partialCached "header.html" . }}
       <div id="content">

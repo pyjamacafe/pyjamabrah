@@ -55,9 +55,9 @@
       {{ end }}
 
       <div class="bundle-landing-general-info-container">
-        <span class="bi bi-exclamation-circle-fill"></span><span>Last Updated: {{$bundle.date}}</span>|
-        <span class="bi bi-globe"></span><span>{{ $bundle.language }}</span>|
-        <span class="bi bi-clock"></span><span><b>{{ $bundle.access }}</b></span> Access.
+        <svg class="bi" aria-hidden="true"><use href="#bi-exclamation-circle-fill"/></svg><span>Last Updated: {{$bundle.date}}</span>|
+        <svg class="bi" aria-hidden="true"><use href="#bi-globe"/></svg><span>{{ $bundle.language }}</span>|
+        <svg class="bi" aria-hidden="true"><use href="#bi-clock"/></svg><span><b>{{ $bundle.access }}</b></span> Access.
       </div>
 
       {{ if $bundle.carousel }}
@@ -140,7 +140,7 @@
             <div class="bundle-landing-toc-entry-title" onclick="this.closest('.bundle-landing-course-details').classList.toggle('is-open')">
               <a class="bundle-landing-toc-entry-number" href="#{{$c.id}}" onclick="event.stopPropagation()">#{{$counter}}</a>
               <span class="bundle-landing-toc-entry-name">{{$c.title}}</span>
-              <span class="bi bi-chevron-down bundle-landing-toc-entry-toggle" aria-hidden="true"></span>
+              <svg class="bi bundle-landing-toc-entry-toggle" aria-hidden="true"><use href="#bi-chevron-down"/></svg>
             </div>
             <div class="bundle-landing-course-details-container">
               <div class="bundle-landing-course-details-cover">
@@ -163,9 +163,9 @@
                     {{range .section.chapters}}
                       <div class="bundle-landing-course-details-dialog-section-chapter">
                       {{if eq .chapter.type "file"}}
-                      <span class="bi bi-file-earmark bundle-landing-icon">&nbsp;</span>
+                      <svg class="bi bundle-landing-icon" aria-hidden="true"><use href="#bi-file-earmark"/></svg>
                       {{ else }}
-                      <span class="bi bi-play-btn bundle-landing-icon">&nbsp;</span>
+                      <svg class="bi bundle-landing-icon" aria-hidden="true"><use href="#bi-play-btn"/></svg>
                       {{end}}
                       {{.chapter.title}}
                       </div>
@@ -288,14 +288,25 @@
     var slides = carousel.querySelectorAll('.bundle-landing-carousel-slide');
     if (slides.length < 2 || prefersReducedMotion) return;
     var current = 0;
-    hydrateSlide(slides[1]);
-    setInterval(function () {
-      slides[current].classList.remove('is-active');
-      current = (current + 1) % slides.length;
-      hydrateSlide(slides[current]);
-      slides[current].classList.add('is-active');
-      hydrateSlide(slides[(current + 1) % slides.length]);
-    }, 4000);
+    var started = false;
+    function startCarousel() {
+      if (started) return;
+      started = true;
+      hydrateSlide(slides[1]);
+      setInterval(function () {
+        slides[current].classList.remove('is-active');
+        current = (current + 1) % slides.length;
+        hydrateSlide(slides[current]);
+        slides[current].classList.add('is-active');
+        hydrateSlide(slides[(current + 1) % slides.length]);
+      }, 4000);
+    }
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
+      window.addEventListener(ev, startCarousel, { once: true, passive: true });
+    });
+    window.addEventListener('load', function () {
+      setTimeout(startCarousel, 8000);
+    }, { once: true });
   });
 
   function openTocFromHash() {

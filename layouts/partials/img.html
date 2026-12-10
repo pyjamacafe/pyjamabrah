@@ -14,6 +14,7 @@
 {{- $alt := .alt | default "" -}}
 {{- $class := .class | default "" -}}
 {{- $maxW := int (.width | default 800) -}}
+{{- $fill := .fill | default "" -}}
 {{- $eager := .eager | default false -}}
 {{- $priority := .priority | default "" -}}
 {{- $deferSrc := .deferSrc | default false -}}
@@ -50,9 +51,14 @@
 {{- $outH := 0 -}}
 {{- if $res -}}
   {{- if and (eq $res.MediaType.MainType "image") (ne $res.MediaType.SubType "svg") (ne $res.MediaType.SubType "gif") -}}
-    {{- $w := $maxW -}}
-    {{- if lt $res.Width $w }}{{ $w = $res.Width }}{{ end -}}
-    {{- $processed := $res.Resize (printf "%dx webp q82" $w) -}}
+    {{- $processed := "" -}}
+    {{- if $fill -}}
+      {{- $processed = $res.Fill (printf "%s center webp q80" $fill) -}}
+    {{- else -}}
+      {{- $w := $maxW -}}
+      {{- if lt $res.Width $w }}{{ $w = $res.Width }}{{ end -}}
+      {{- $processed = $res.Resize (printf "%dx webp q80" $w) -}}
+    {{- end -}}
     {{- $url = $processed.RelPermalink -}}
     {{- $outW = $processed.Width -}}
     {{- $outH = $processed.Height -}}

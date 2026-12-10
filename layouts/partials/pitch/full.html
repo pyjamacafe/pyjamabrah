@@ -43,13 +43,13 @@
         <div class="pitch-people-orgs">{{ .orgs }}</div>
         {{ if .links }}
           {{ if .links.linkedin }}
-            <a class="pitch-people-links" href="{{ .links.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }} LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a class="pitch-people-links" href="{{ .links.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }} LinkedIn"><svg class="bi" aria-hidden="true"><use href="#bi-linkedin"/></svg></a>
           {{ end }}
           {{ if .links.x }}
-            <a class="pitch-people-links" href="{{ .links.x }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }} X"><i class="bi bi-twitter-x"></i></a>
+            <a class="pitch-people-links" href="{{ .links.x }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }} X"><svg class="bi" aria-hidden="true"><use href="#bi-twitter-x"/></svg></a>
           {{ end }}
           {{ if .links.youtube }}
-            <a class="pitch-people-links" href="{{ .links.youtube }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }} YouTube"><i class="bi bi-youtube"></i></a>
+            <a class="pitch-people-links" href="{{ .links.youtube }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }} YouTube"><svg class="bi" aria-hidden="true"><use href="#bi-youtube"/></svg></a>
           {{ end }}
         {{ end }}
         </div>

@@ -3,7 +3,7 @@
 <div class="bundle-landing-learnings-container">
   {{ range . }}
     <div class="bundle-landing-learning">
-      <div class="bi bi-patch-check-fill bundle-landing-icon">&nbsp</div>{{. | markdownify}}
+      <svg class="bi bundle-landing-icon" aria-hidden="true"><use href="#bi-patch-check-fill"/></svg>{{ . | markdownify }}
     </div>
   {{ end }}
 </div>
