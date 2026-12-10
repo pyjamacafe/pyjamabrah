@@ -124,7 +124,7 @@
           {{ $c := (index $courselist .) }}
           <span id="{{$c.id}}"></span>
           {{ if ne $bundle.tableOfContents false }}
-          <div class="bundle-landing-course-details">
+          <div class="bundle-landing-course-details is-open">
             <div class="bundle-landing-toc-entry-title" onclick="this.closest('.bundle-landing-course-details').classList.toggle('is-open')">
               <a class="bundle-landing-toc-entry-number" href="#{{$c.id}}" onclick="event.stopPropagation()">#{{$counter}}</a>
               <span class="bundle-landing-toc-entry-name">{{$c.title}}</span>

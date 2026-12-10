@@ -5,15 +5,15 @@ cover: "/images/courses/master-es.png"
 # default CTA
 default_cta: &defaults
   - cta:
-    link: "https://courses.pyjamacafe.com/web/checkout/68200b15f391a0bf84933bc7?purchaseNow=true&couponcode=LETSGO"
+    link: "https://courses.pyjamacafe.com/web/checkout/68200b15f391a0bf84933bc7?purchaseNow=true&couponcode=ILOVEEMBEDDED"
     text: "Register Now!"
     primary: true
 
 sticky:
   text: ""
   discount:
-    code: "LETSGO"
-    percent: "33%"
+    code: "ILOVEEMBEDDED"
+    percent: "25%"
   ctas: *defaults
 
 # pricing:
