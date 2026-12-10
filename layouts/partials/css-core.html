@@ -1,0 +1,11 @@
+{{- $files := slice
+  (resources.Get "css/reset.css")
+  (resources.Get "css/font.css")
+  (resources.Get "css/smigle.css")
+  (resources.Get "css/custom.css")
+  (resources.Get "css/desktop.css")
+  (resources.Get "css/syntax.css")
+  (resources.Get "css/nav.css")
+  (resources.Get "css/extra.css")
+-}}
+{{- return ($files | resources.Concat "css/core.bundle.css" | minify | resources.Fingerprint "sha256") -}}

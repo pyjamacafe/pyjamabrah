@@ -6,13 +6,13 @@
 {{ end }}
 {{ with $card }}
 <div class="bundle-sidebar-card">
-  <img loading="lazy" src="{{.cover}}">
+  {{ partial "img.html" (dict "src" .cover "alt" .title "width" 640) }}
   <div class="bundle-sidebar-card-title">{{.title | markdownify}}</div>
   <div class="bundle-sidebar-card-subtitle">{{.subtitle | markdownify}}</div>
   {{ with .introduction }}
   {{ $desc := delimit . " " }}
   {{ if gt (len $desc) 150 }}{{ $desc = printf "%s..." ((slicestr $desc 0 150) | strings.TrimRight " ") }}{{ end }}
-  <div class="bundle-sidebar-card-description">{{ $desc }}</div>
+  <div class="bundle-sidebar-card-description">{{ $desc | markdownify }}</div>
   {{ end }}
   {{ with .badges }}{{ partial "course/badges.html" . }}{{ end }}
   <div class="bundle-landing-rating-student-count-container">
@@ -38,14 +38,10 @@
     {{ end }}
     <div class="bundle-landing-footer-sticky-ctas">
       {{ if $explore }}
-        <a href="{{ $explore }}">
-          <button class="bundle-landing-footer-sticky-cta-button bundle-landing-footer-sticky-cta-button-primary">Learn more</button>
-        </a>
+        <a href="{{ $explore }}" class="bundle-landing-footer-sticky-cta-button bundle-landing-footer-sticky-cta-button-primary">Learn more</a>
       {{ else }}
         {{ range .sticky.ctas }}
-          <a href="{{ .link }}" target="_blank">
-            <button class="bundle-landing-footer-sticky-cta-button {{if .primary}}bundle-landing-footer-sticky-cta-button-primary{{end}}">{{ .text }}</button>
-          </a>
+          <a href="{{ .link }}" target="_blank" rel="noopener noreferrer" class="bundle-landing-footer-sticky-cta-button {{if .primary}}bundle-landing-footer-sticky-cta-button-primary{{end}}">{{ .text }}</a>
         {{ end }}
       {{ end }}
     </div>

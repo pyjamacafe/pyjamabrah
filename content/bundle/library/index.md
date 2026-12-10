@@ -7,11 +7,22 @@ description: "Collection of structured hands-on courses to master Embedded Syste
 
 url: /master-embedded
 
+build:
+  publishResources: false
+
 aliases:
-- /library
 - /library/
 - /lib/
 - /bundle/library/
+- /products/embedded-engineering/
+- /embedded/
+- /fw/
+- /products/fw-essentials/
+- /dsa/
+- /products/dsa/
+- /freeRTOS-101/
+- /kernel-from-scratch/
+- /products/kernel-from-scratch/
 ---
 
 # A Community to grow with

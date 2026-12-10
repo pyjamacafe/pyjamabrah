@@ -1,4 +1,9 @@
+{{ define "head_extra" }}
+  {{- $bundleCSS := partialCached "css-bundle.html" . -}}
+  <link rel="stylesheet" href="{{ $bundleCSS.RelPermalink }}" integrity="{{ $bundleCSS.Data.Integrity }}" />
+{{ end }}
+
 {{ define "main" }}
-{{ partial "courses/tiles.html" .}}
-{{ partial "bundle-fade.html" . }}
+  {{ partial "courses/tiles.html" . }}
+  {{ partialCached "bundle-fade.html" . }}
 {{ end }}

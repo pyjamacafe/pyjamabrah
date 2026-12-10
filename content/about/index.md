@@ -1,6 +1,8 @@
 ---
 title: About
 type: pitch
+build:
+  publishResources: false
 
 sections:
   - section:
@@ -77,18 +79,6 @@ sections:
               - "Jegan is an Automotive Embedded Systems/Software trainer holding a Master's degree in Automotive Electronics, with 14+ years of experience spanning academia and industry. In academia, served as Assistant Professor teaching Automotive Control Systems, Electric Hybrid Vehicles, and Vehicle Dynamics while establishing a research laboratory for Rapid Control Prototyping and Hardware-in-the-Loop simulation. Guided a Formula Student electric race car project competing at international events in Italy and India."
               - "In industry, progressed through senior roles designing competency frameworks for automotive business units, leading Model-Based Development tools creation, and managing technical delivery across diverse client segments. Currently leading the Embedded and Automotive track within a global talent development function, shaping the next generation of automotive software professionals."
               - "Research interests focus on control strategy development for autonomous vehicles, vehicle dynamics and control, modern automotive software architectures, and vehicle software development. Continues serving on academic boards for automotive electronics programs, bridging industry innovation with academic excellence."
-          - ind:
-            name: "Hardik Seth"
-            img: "/images/authors/hs.jpg"
-            designation: "Embedded Engineer"
-            orgs: "STEMpedia"
-            links:
-              linkedin: "https://www.linkedin.com/in/hardik-seth-8687b7201/"
-              youtube: "https://www.youtube.com/@DIYwithHardik"
-              x: "https://x.com/HardikSeth69?s=20"
-            texts:
-              - "An embedded product engineer who designs PCBs, writes firmware, and enjoys turning ideas into complete, working hardware products from first schematic to final blink."
-              - "Engineer by day, Maker by night - playing with electronics since the age of 9. From childhood, I’ve loved tearing things apart, rebuilding them, and learning through hands-on experimentation and how-to videos."
   - section:
     - details:
         type: "half"

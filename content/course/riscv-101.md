@@ -8,7 +8,6 @@ description: "The essentials of Embedded Systems and the RISC-V architecture."
 url: /riscv-101
 
 aliases:
-- /riscv-101/
 - /riscv
 - /risc-v
 

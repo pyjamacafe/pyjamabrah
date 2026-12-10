@@ -12,36 +12,28 @@
       </div>
     </div>
   </section>
+  <script>
+    (function () {
+      var redirects = {
+        "/learn": "/master-embedded/",
+        "/login": "https://courses.pyjamacafe.com/",
+        "/lib-offer": "https://courses.pyjamacafe.com/web/checkout/68200b15f391a0bf84933bc7?purchaseNow=true&couponcode=ILOVEEMBEDDED",
+        "/offer": "https://courses.pyjamacafe.com/web/checkout/68200b15f391a0bf84933bc7?purchaseNow=true&couponcode=ILOVEEMBEDDED",
+        "/monthly-sub": "https://courses.pyjamacafe.com/web/checkout/680ae32052b5ed6c029e8e6b?utm_source=pjbrah-monthly-sub&utm_medium=web",
+        "/narayanswamy": "https://sendfox.com/lp/1x44xy",
+        "/a-101": "/a101/",
+        "/a-102": "/a102/",
+        "/gdb": "/master-embedded/#gdb",
+        "/android": "https://play.google.com/store/apps/details?id=com.tagmango.pyjamacafe",
+        "/ios": "https://apps.apple.com/us/app/pyjama-cafe/id6746846358"
+      };
+      var path = window.location.pathname.replace(/\/+$/, "").toLowerCase();
+      var target = redirects[path];
+      if (target) {
+        window.location.replace(target);
+      } else {
+        window.location.replace("{{ .Site.Home.RelPermalink }}");
+      }
+    })();
+  </script>
 {{ end }}
-
-<script>
-  const redirects = {
-    "https://pyjamacafe.com/c":"https://pyjamacafe.com/products/embedded-engineering/",
-    "https://pyjamacafe.com/learn":"https://pyjamacafe.com/products/embedded-engineering/",
-    "https://pyjamacafe.com/login": "https://courses.pyjamacafe.com/",
-    "https://pyjamacafe.com/lib-offer":"https://courses.pyjamacafe.com/web/checkout/68200b15f391a0bf84933bc7?purchaseNow=true&couponcode=ILOVEEMBEDDED",
-    "https://pyjamacafe.com/offer":"https://courses.pyjamacafe.com/web/checkout/68200b15f391a0bf84933bc7?purchaseNow=true&couponcode=ILOVEEMBEDDED",
-    "https://pyjamacafe.com/monthly-sub": "https://courses.pyjamacafe.com/web/checkout/680ae32052b5ed6c029e8e6b?utm_source=pjbrah-monthly-sub&utm_medium=web",
-    "https://pyjamacafe.com/narayanswamy":"https://sendfox.com/lp/1x44xy",
-    "https://pyjamacafe.com/a-101":"https://pyjamacafe.com/master-embedded/#a-101",
-    "https://pyjamacafe.com/a-102":"https://pyjamacafe.com/master-embedded/#a-102",
-    "https://pyjamacafe.com/gdb":"https://pyjamacafe.com/master-embedded/#gdb",
-    "https://pyjamacafe.com/android":"https://play.google.com/store/apps/details?id=com.tagmango.pyjamacafe",
-    "https://pyjamacafe.com/ios":"https://apps.apple.com/us/app/pyjama-cafe/id6746846358",
-  };
-
-  function printCurrentPageUrl() {
-    const currentUrl = window.location.href;
-    console.log("currentUrl: " + currentUrl);
-
-    if (redirects[currentUrl] != null) {
-      console.log("Redirecting to: " + redirects[currentUrl]);
-      window.open(redirects[currentUrl], "_self");
-    } else {
-      window.open("https://pyjamacafe.com", "_self");
-    }
-  }
-
-  // Call the function when the page loads
-  window.onload = printCurrentPageUrl;
-</script>

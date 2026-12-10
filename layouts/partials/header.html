@@ -1,20 +1,18 @@
 <header>
   <div id="brand">
-    <a class="icon-link" href="{{ .Site.BaseURL }}">
-      <img
-        class="icon"
-        src="{{.Site.Params.brandIconFile | relURL }}"
-      />
+    <a class="icon-link" href="{{ .Site.Home.RelPermalink }}" aria-label="{{ .Site.Title }}">
+      {{ partial "img.html" (dict "src" .Site.Params.brandIconFile "class" "icon" "alt" "Pyjama Cafe" "width" 150 "eager" true) }}
     </a>
     <div class="text">
-      <h1 id="brand"><a href="{{ .Site.BaseURL }}"><span id="typed-title"></span></a></h1>
+      <h1 class="brand-title"><a href="{{ .Site.Home.RelPermalink }}"><span id="typed-title">Pyjama<span style="color:var(--cafe)">Cafe</span></span><span class="typed-cursor" aria-hidden="true">_</span></a></h1>
       <h3 class="site-subtitle">{{ default "Description about Blog Author" .Site.Params.subtitle }}</h3>
     </div>
   </div>
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Main navigation">
       {{ with .Site.Menus.main }}
         {{ range $index, $value := . }}
-          <a class="menu-special" id="{{.Identifier}}" href="{{ .URL | relURL }}">{{ .Name }}</a>
+          {{- $isExternal := or (hasPrefix .URL "http://") (hasPrefix .URL "https://") -}}
+          <a class="menu-special" data-nav-url="{{ .URL | relURL }}" href="{{ .URL | relURL }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Name }}</a>
         {{ end }}
       {{ end }}
       <a class="nav-burger" href="#" aria-label="Open menu" aria-expanded="false" onclick="event.preventDefault(); toggleNavDrawer()">
@@ -24,19 +22,19 @@
   <div class="nav-backdrop" id="nav-backdrop" onclick="toggleNavDrawer()"></div>
   <aside id="nav-drawer" aria-hidden="true">
     <div class="nav-drawer-head">
-      <button class="nav-drawer-close" aria-label="Close menu" onclick="toggleNavDrawer()">&times;</button>
+      <button type="button" class="nav-drawer-close" aria-label="Close menu" onclick="toggleNavDrawer()">&times;</button>
     </div>
-    <nav class="nav-drawer-menu">
+    <nav class="nav-drawer-menu" aria-label="Mobile navigation">
       {{ with .Site.Menus.main }}
         {{ range $index, $value := . }}
           {{ if ge $index 3 }}
-          <a class="menu-special" id="{{.Identifier}}" href="{{ .URL | relURL }}">{{ .Name }}</a>
+          {{- $isExternal := or (hasPrefix .URL "http://") (hasPrefix .URL "https://") -}}
+          <a class="menu-special" data-nav-url="{{ .URL | relURL }}" href="{{ .URL | relURL }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Name }}</a>
           {{ end }}
         {{ end }}
       {{ end }}
     </nav>
   </aside>
-  {{ $navTheme := partial "theme-name.html" . }}
   <script>
     function toggleNavDrawer() {
       var drawer = document.getElementById('nav-drawer');
@@ -55,24 +53,17 @@
       }
     });
 
-    p = window.location.pathname.split("/").join("");
-    if (p == "") {
-      p = "home";
-    }
-
-    try {
-      document.querySelectorAll('[id="' + p + '"]').forEach(function (btn) {
-        {{ if eq $navTheme "terminal" }}
-        btn.style.backgroundColor = "var(--syntax-border)";
-        btn.style.color = "var(--syntax-foreground)";
-        {{ else }}
-        btn.style.backgroundColor = "var(--cafe)";
-        btn.style.color = "var(--bgcolor)";
-        {{ end }}
-        btn.style.fontWeight = "bold";
+    (function () {
+      var path = window.location.pathname.replace(/\/+$/, '') || '/';
+      document.querySelectorAll('a.menu-special[data-nav-url]').forEach(function (btn) {
+        var navUrl = (btn.getAttribute('data-nav-url') || '').replace(/\/+$/, '');
+        if (!navUrl || navUrl.indexOf('http') === 0) return;
+        if (path === navUrl || (navUrl !== '/' && path.indexOf(navUrl + '/') === 0)) {
+          btn.style.backgroundColor = 'var(--syntax-border)';
+          btn.style.color = 'var(--syntax-foreground)';
+          btn.style.fontWeight = 'bold';
+        }
       });
-    } catch (error) {
-      //
-    }
+    })();
   </script>
 </header>

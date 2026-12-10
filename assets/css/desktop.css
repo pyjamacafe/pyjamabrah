@@ -1,0 +1,135 @@
+h1.title {
+  margin: 0;
+}
+
+/* border around the page-level videoMessage frame (bundle/course pages) */
+.bundle-info-container > .bundle-landing-videomessage-container {
+  border: 1px solid var(--linecolor);
+}
+
+/* post meta gets a quote-style left line on the single post page */
+.post-container .post-meta {
+  border-left: 4px solid var(--cafe);
+  padding-left: 12px;
+}
+
+.toc-sidebar {
+  display: none;
+  border: 1px solid var(--linecolor);
+  padding: 10px;
+}
+
+.toc-sidebar nav#TableOfContents ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.toc-sidebar nav#TableOfContents > ul {
+  padding-left: 0;
+}
+
+.toc-sidebar a:link {
+  color: var(--linkcolor);
+  text-decoration: none;
+}
+
+.toc-sidebar a:visited {
+  color: var(--cafe);
+  text-decoration: none;
+}
+
+.toc-sidebar a:hover {
+  color: var(--fontcolor);
+  text-decoration: none;
+}
+
+@media all and (width > 1024px) {
+  .post-container {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .post-content {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .toc-sidebar {
+    display: block;
+    flex: 0 0 220px;
+    position: sticky;
+    top: 10px;
+    align-self: flex-start;
+    font-size: 0.85em;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .post-container .bundle-sidebar-card {
+    flex: 0 0 25%;
+    width: 100%;
+  }
+}
+
+/* Shared post cards grid (homepage & /posts/) */
+.posts-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin: 32px 0;
+}
+
+a.post-card {
+  display: block;
+  min-width: 0;
+  color: var(--fontcolor);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+a.post-card:visited,
+a.post-card:hover {
+  color: var(--fontcolor);
+  text-decoration: none;
+}
+
+.post-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.post-card .post-meta {
+  margin: 10px 0;
+  padding: 0 12px;
+}
+
+.post-card .post-card-title {
+  padding-top: 12px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.post-card .post-card-text {
+  font-size: 12px;
+  margin-top: 12px;
+  color: var(--mutedcolor);
+}
+
+.post-card-pending {
+  display: none !important;
+}
+
+@media all and (width <= 1200px) {
+  .posts-container { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media all and (width <= 960px) {
+  .posts-container { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media all and (width <= 600px) {
+  .posts-container { grid-template-columns: repeat(1, 1fr); }
+}

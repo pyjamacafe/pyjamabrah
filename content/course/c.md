@@ -8,7 +8,6 @@ description: "Learn the C programming language from scratch"
 url: /c
 
 aliases:
-- /c/
 - /c-language/
 - /products/c-language/
 

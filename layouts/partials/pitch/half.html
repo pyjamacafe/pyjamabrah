@@ -1,53 +1,32 @@
-{{ with . }}
+{{- $page := .page -}}
+{{ with .details }}
 <div class="pitch-half">
-  {{/*  print the tile is there is one  */}}
   {{ if .title }}
-    <div class="pitch-title"> {{.title | markdownify }} </div>
-  {{ end}}
+    <div class="pitch-title">{{ .title | markdownify }}</div>
+  {{ end }}
 
   {{ if .subtitle }}
-    <div class="pitch-subtitle"> {{.subtitle | markdownify }} </div>
-  {{ end}}
+    <div class="pitch-subtitle">{{ .subtitle | markdownify }}</div>
+  {{ end }}
 
-  {{/*  print text if there is one  */}}
   {{ if .texts }}
     {{ range .texts }}
-    <div class="pitch-text"> {{. | markdownify }} </div>
+    <div class="pitch-text">{{ . | markdownify }}</div>
     {{ end }}
   {{ end }}
 
-  {{/*  print image if there is one  */}}
   {{ if .img }}
-    <img loading="lazy" src="{{.img}}"/>
+    {{ partial "img.html" (dict "src" .img "page" $page "alt" (or .title "Section image") "width" 800) }}
   {{ end }}
 
-  {{/*  print image if there is one  */}}
   {{ if .img2 }}
-    <img loading="lazy" class="pitch-half-image-framed" src="{{.img2}}"/>
+    {{ partial "img.html" (dict "src" .img2 "page" $page "class" "pitch-half-image-framed" "alt" (or .title "Section image") "width" 800) }}
   {{ end }}
 
-  {{/*  video  */}}
-  {{ if .video }}
-    <figure>
-      <video class="pitch-video" autoplay muted loop>
-      <source src="{{.video}}" type="video/webm">
-      Your browser does not support the video tag.
-      </video>
-      {{ if .caption }}<figcaption>{{.caption}}</figcaption> {{ end }}
-    </figure>
-  {{ end }}
-
-  {{/*  youtube  */}}
   {{ if .youtube }}
-    <iframe loading="lazy" style= "width:100%; height:auto; aspect-ratio:16/9" src="https://www.youtube.com/embed/{{.youtube}}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <iframe loading="lazy" style="width:100%; height:auto; aspect-ratio:16/9" src="https://www.youtube.com/embed/{{ .youtube }}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   {{ end }}
 
-  {{/* Model */}}
-  {{ if .model }}
-    {{ partial "pitch/model.html" .model }}
-  {{ end }}
-
-  {{/*  sequence  */}}
   {{ if .sequence }}
     <ol class="pitch-sequence">
     {{ range .sequence }}
@@ -56,41 +35,23 @@
     </ol>
   {{ end }}
 
-  {{/*  numbered  */}}
-  {{ if .numbered }}
-    <ol class="">
-    {{ range .numbered }}
-      <li class="">{{ . | markdownify }}</li>
-    {{ end }}
-    </ol>
-  {{ end }}
-
-  {{/*  numbered  */}}
-  {{ if .defines }}
-    {{ range $key, $value := .defines }}
-      <dt class="">{{$key}}</dt>
-      <dd>{{$value}}</dd>
-    {{ end }}
-  {{ end }}
-
-  {{/*  list  */}}
   {{ if .list }}
-    <ul class="">
+    <ul>
     {{ range .list }}
-      <li class="">{{ . | markdownify }}</li>
+      <li>{{ . | markdownify }}</li>
     {{ end }}
     </ul>
   {{ end }}
 
   {{ if .posttexts }}
     {{ range .posttexts }}
-      <div class="pitch-text"> {{. | markdownify }} </div>
+      <div class="pitch-text">{{ . | markdownify }}</div>
     {{ end }}
   {{ end }}
 
   {{ if .ctas }}
     <div class="pitch-ctas">
-      {{partial "pitch/ctas.html" .ctas}}
+      {{ partial "pitch/ctas.html" .ctas }}
     </div>
   {{ end }}
 </div>

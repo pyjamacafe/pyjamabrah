@@ -1,54 +1,53 @@
 {{ with . }}
-
-{{$bundle := (index .Site.Data.bundle .Params.source) }}
-{{$courses := (partial "course/course-map.html" .) }}
-{{$course := (index $courses .Params.source) }}
-{{$instructorList := .Site.Data.creators }}
-
-{{ $bundleInstructors := ""}}
-{{ if $bundle }}
-  {{$bundleInstructors = $bundle.instructors}}
-{{ else }}
-  {{$bundleInstructors = $course.instructors}}
-{{ end}}
+{{- $bundle := index .Site.Data.bundle .Params.source -}}
+{{- $bundleInstructors := slice -}}
+{{- if $bundle -}}
+  {{- $bundleInstructors = $bundle.instructors -}}
+{{- else -}}
+  {{- $courses := partialCached "course/course-map.html" . -}}
+  {{- with index $courses .Params.source -}}
+    {{- $bundleInstructors = .instructors -}}
+  {{- end -}}
+{{- end -}}
+{{- $instructorList := .Site.Data.creators -}}
 
 <div class="bundle-landing-section-title">Instructors</div>
 <div class="bundle-landing-instructors-containter">
   {{ range $bundleInstructors }}
-    {{$instructor := (index $instructorList .) }}
+    {{ $instructor := index $instructorList . }}
     <div class="bundle-landing-instructor-card">
       <div class="bundle-landing-instructor-bio-container">
         <div class="bundle-landing-instructor-bio-image">
-          <img loading="lazy" src="{{$instructor.photo}}"/>
+          {{ partial "img.html" (dict "src" $instructor.photo "alt" $instructor.name "width" 256) }}
         </div>
         <div class="bundle-landing-instructor-bio-text-container">
           <div class="bundle-landing-instructor-bio-name">
-            {{$instructor.name}}
+            {{ $instructor.name }}
           </div>
           <div class="bundle-landing-instructor-bio-designation">
-            {{$instructor.designation}}
+            {{ $instructor.designation }}
           </div>
           <div class="bundle-landing-instructor-bio-orgs">
-            {{$instructor.orgs}}
+            {{ $instructor.orgs }}
           </div>
           <div class="bundle-landing-instructor-bio-links-container">
             {{ if $instructor.links }}
-              {{if $instructor.links.linkedin}}
-                <a class="bundle-landing-instructor-bio-links" href="{{$instructor.links.linkedin}}" target="_blank"><i class="bi bi-linkedin"></i></a>
-              {{end}}
-              {{if $instructor.links.x}}
-                <a class="bundle-landing-instructor-bio-links" href="{{$instructor.links.x}}" target="_blank"><i class="bi bi-twitter-x"></i></a>
-              {{end}}
-              {{if $instructor.links.youtube}}
-                <a class="bundle-landing-instructor-bio-links" href="{{$instructor.links.youtube}}" target="_blank"><i class="bi bi-youtube"></i></a>
-              {{end}}
+              {{ if $instructor.links.linkedin }}
+                <a class="bundle-landing-instructor-bio-links" href="{{ $instructor.links.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $instructor.name }} LinkedIn"><i class="bi bi-linkedin"></i></a>
+              {{ end }}
+              {{ if $instructor.links.x }}
+                <a class="bundle-landing-instructor-bio-links" href="{{ $instructor.links.x }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $instructor.name }} X"><i class="bi bi-twitter-x"></i></a>
+              {{ end }}
+              {{ if $instructor.links.youtube }}
+                <a class="bundle-landing-instructor-bio-links" href="{{ $instructor.links.youtube }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $instructor.name }} YouTube"><i class="bi bi-youtube"></i></a>
+              {{ end }}
             {{ end }}
           </div>
         </div>
         <div class="bundle-landing-instructor-bio-details">
-          {{range $instructor.details}}
-          <p>{{.}}</p>
-          {{end}}
+          {{ range $instructor.details }}
+          <p>{{ . }}</p>
+          {{ end }}
         </div>
       </div>
     </div>

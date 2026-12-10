@@ -123,9 +123,9 @@ sections:
           - "Watch out this space for more of learning tracks around computation and electronics crafted for kids of all ages."
         ctas:
         - cta:
-          link: "/embedded"
+          link: "/master-embedded/"
           text: "Explore Embedded"
         - cta:
-          link: "/soanpapdi"
-          text: "Explore Digital Logic"
+          link: "/courses/"
+          text: "Browse All Courses"
 ---

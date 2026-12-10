@@ -1,0 +1,12 @@
+{{- if eq .Type "alert" -}}
+  {{- $titles := dict "tip" "Tip" "note" "Note" "important" "Important" "warning" "Warning" "caution" "Caution" -}}
+  {{- $title := or .AlertTitle (index $titles .AlertType) (.AlertType | title) -}}
+  <div class="admonition admonition-{{ .AlertType }}">
+    <div class="admonition-title">{{ $title }}</div>
+    <div class="admonition-body">{{ .Text }}</div>
+  </div>
+{{- else -}}
+  <blockquote>
+    {{ .Text }}
+  </blockquote>
+{{- end -}}

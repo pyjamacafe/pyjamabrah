@@ -1,16 +1,14 @@
-{{ $theme := partial "theme-name.html" .page }}
+{{- $page := .page -}}
 {{ with .data }}
-<link rel="stylesheet" href="{{ printf "css/%s/pitch/pitch.css" $theme | relURL}}">
 <div class="pitch-container">
   {{ range .sections }}
     {{ range . }}
-      {{ partial "pitch/section.html" . }}
+      {{ partial "pitch/section.html" (dict "page" $page "items" .) }}
     {{ end }}
-  {{end}}
+  {{ end }}
 </div>
 {{ if .sticky }}
   {{ partial "pitch/sticky.html" .sticky }}
 {{ end }}
-
-{{.Content}}
 {{ end }}
+{{ with $page.Content }}{{ . }}{{ end }}

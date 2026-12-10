@@ -5,7 +5,7 @@ weight: 29
 
 # mandatory title, cover and subtitle
 title: "The Podcast"
-subtitle: "Technical Podcast fro passive learning."
+subtitle: "Technical Podcast for passive learning."
 cover: "/images/courses/podcast.png"
 
 # mandatory introduction
@@ -34,7 +34,5 @@ contents:
             title: "Manav | SoC Design flow, MIPS, RISC-V and Automotive"
         - chapter:
             title: "Jegan | Automotive Embedded Software, Autosar and Opportunities"
-        - chapter:
-            title: "Hardik | How he became a PCB designing"
         - chapter:
             title: "Aayush | Career, Roles, Teams and GPU"

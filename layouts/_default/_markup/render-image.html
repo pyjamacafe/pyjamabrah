@@ -1,9 +1,44 @@
-{{ $image := .Page.Resources.GetMatch (printf "%s" (.Destination | safeURL)) }}
-{{ if .Title }}
+{{- $dest := .Destination | safeURL -}}
+{{- $clean := strings.TrimPrefix "/" (printf "%s" $dest) -}}
+{{- $res := "" -}}
+{{- if not (or (hasPrefix $clean "http://") (hasPrefix $clean "https://")) -}}
+  {{- with .Page.Resources.GetMatch $clean -}}
+    {{- $res = . -}}
+  {{- else -}}
+    {{- if not (hasPrefix $clean "images/") -}}
+      {{- with .Page.Resources.GetMatch (path.Base $clean) -}}
+        {{- $res = . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $res -}}
+    {{- with resources.Get $clean -}}
+      {{- $res = . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $url := printf "%s" $dest -}}
+{{- $w := 0 -}}
+{{- $h := 0 -}}
+{{- if $res -}}
+  {{- if and (eq $res.MediaType.MainType "image") (ne $res.MediaType.SubType "svg") (ne $res.MediaType.SubType "gif") -}}
+    {{- $targetW := 1200 -}}
+    {{- if lt $res.Width $targetW }}{{ $targetW = $res.Width }}{{ end -}}
+    {{- $processed := $res.Resize (printf "%dx webp q82" $targetW) -}}
+    {{- $url = $processed.RelPermalink -}}
+    {{- $w = $processed.Width -}}
+    {{- $h = $processed.Height -}}
+  {{- else -}}
+    {{- $url = $res.RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if .Title -}}
 <figure>
-  <img loading="lazy" src="{{ .Destination | safeURL }}" alt="{{ .Text }}" loading="lazy" />
+  <img loading="lazy" decoding="async" src="{{ $url }}"{{ if gt $w 0 }} width="{{ $w }}" height="{{ $h }}"{{ end }} alt="{{ or .Text .Title }}" />
   <figcaption>{{ .Title }}</figcaption>
 </figure>
-{{ else }}
-<img loading="lazy" src="{{ .Destination | safeURL }}" alt="{{ .Text }}" />
-{{ end }}
+{{- else -}}
+<img loading="lazy" decoding="async" src="{{ $url }}"{{ if gt $w 0 }} width="{{ $w }}" height="{{ $h }}"{{ end }} alt="{{ .Text }}" />
+{{- end -}}

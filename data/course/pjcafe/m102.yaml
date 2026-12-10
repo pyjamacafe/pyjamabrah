@@ -84,7 +84,7 @@ learnings:
   - "Key Considerations for Scheduling."
   - "Comparison with FreeRTOS."
   - "Debugging using GDB."
-sampleCertificate: "/cortex-m-102/certificate.png"
+sampleCertificate: "/images/certificates/cortex-m-102.png"
 difference:
   - "Hardware-First Logic: Move beyond APIs to master the actual Cortex-M silicon architecture."
   - "The 'Black Box' Unlocked: Understand the NVIC and Register Save/Restore mechanics firsthand."

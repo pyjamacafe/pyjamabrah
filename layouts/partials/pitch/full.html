@@ -1,117 +1,67 @@
-{{ with . }}
+{{- $page := .page -}}
+{{ with .details }}
 <div class="pitch-full">
-  {{/*  print the tile is there is one  */}}
   {{ if .title }}
-    <div class="pitch-title"> {{.title | markdownify }} </div>
-  {{ end}}
+    <div class="pitch-title">{{ .title | markdownify }}</div>
+  {{ end }}
 
   {{ if .subtitle }}
-    <div class="pitch-subtitle"> {{.subtitle | markdownify }} </div>
-  {{ end}}
+    <div class="pitch-subtitle">{{ .subtitle | markdownify }}</div>
+  {{ end }}
 
-  {{/*  print text if there is one  */}}
   {{ if .texts }}
     {{ range .texts }}
-    <div class="pitch-text"> {{. | markdownify }} </div>
+    <div class="pitch-text">{{ . | markdownify }}</div>
     {{ end }}
   {{ end }}
 
-  {{/*  print image if there is one  */}}
   {{ if .img }}
-    <img loading="lazy" class="pitch-full-img" src="{{.img}}"/>
+    {{ partial "img.html" (dict "src" .img "page" $page "class" "pitch-full-img" "alt" (or .title "Section image") "width" 1200) }}
   {{ end }}
 
-  {{ if .stretchedimg }}
-    <img loading="lazy" class="" src="{{.stretchedimg}}"/>
-  {{ end }}
-  {{/*  video  */}}
-  {{ if .video }}
-    <figure>
-      <video class="pitch-video" autoplay muted loop>
-      <source src="{{.video}}" type="video/webm">
-      Your browser does not support the video tag.
-      </video>
-      {{ if .caption }}<figcaption>{{.caption}}</figcaption> {{ end }}
-    </figure>
-  {{ end }}
-
-  {{/*  video  */}}
   {{ if .videoPaused }}
     <figure>
-      <video class="pitch-video" controls autoplay muted >
-      <source src="{{.videoPaused}}" type="video/webm">
-      Your browser does not support the video tag.
+      <video class="pitch-video" controls preload="metadata" muted>
+        <source src="{{ .videoPaused }}" type="video/webm">
+        Your browser does not support the video tag.
       </video>
-      {{ if .caption }}<figcaption>{{.caption}}</figcaption> {{ end }}
+      {{ if .caption }}<figcaption>{{ .caption }}</figcaption>{{ end }}
     </figure>
-  {{ end }}
-
-  {{if .youtubePlaylist }}
-    {{partial "pitch/youtube-playlist.html" .youtubePlaylist}}
-  {{ end}}
-
-  {{ if .cards }}
-    <div class="pitch-card-container">
-    {{ range .cards }}
-      <div class="pitch-card">
-        <div style="position: relative; display: inline-block">
-        <img loading="lazy" class="pitch-card-img" src="{{ .img }}"/>
-        {{if .badge }}<span class="pitch-card-img-badge">{{.badge}}</span> {{end}}
-        </div>
-        <div class="pitch-card-title">{{.title}}</div>
-        <div class="pitch-card-text">{{.text}}</div>
-        {{/*  <a class="pitch-card-more">{{.more}}</a>  */}}
-      </div>
-    {{ end }}
-    </div>
-  {{ end }}
-
-  {{ if .features }}
-    <div class="pitch-card-container">
-    {{ range .features }}
-      <div class="pitch-feature">
-        <img loading="lazy" class="pitch-feature-img" src="{{ .img }}"/>
-        <div class="pitch-feature-title">{{.title}}</div>
-        <div class="pitch-feature-text">{{.text}}</div>
-      </div>
-    {{ end }}
-    </div>
   {{ end }}
 
   {{ if .people }}
     <div class="pitch-people-wrapper">
-    {{ range .people}}
+    {{ range .people }}
     <div class="pitch-people">
       <div class="pitch-people-intro-wrapper">
       <div class="pitch-people-pic">
-        <img loading="lazy" src="{{.img}}"/>
+        {{ partial "img.html" (dict "src" .img "page" $page "alt" .name "width" 256) }}
       </div>
       <div class="pitch-people-intro">
-        <div class="pitch-people-name">{{.name}}</div>
-        <div class="pitch-people-designation">{{.designation}}</div>
-        <div class="pitch-people-orgs">{{.orgs}}</div>
+        <div class="pitch-people-name">{{ .name }}</div>
+        <div class="pitch-people-designation">{{ .designation }}</div>
+        <div class="pitch-people-orgs">{{ .orgs }}</div>
         {{ if .links }}
-          {{if .links.linkedin}}
-            <a class="pitch-people-links" href="{{.links.linkedin}}" target="_blank"><i class="bi bi-linkedin"></i></a>
-          {{end}}
-          {{if .links.x}}
-            <a class="pitch-people-links" href="{{.links.x}}" target="_blank"><i class="bi bi-twitter-x"></i></a>
-          {{end}}
-          {{if .links.youtube}}
-            <a class="pitch-people-links" href="{{.links.youtube}}" target="_blank"><i class="bi bi-youtube"></i></a>
-          {{end}}
+          {{ if .links.linkedin }}
+            <a class="pitch-people-links" href="{{ .links.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }} LinkedIn"><i class="bi bi-linkedin"></i></a>
+          {{ end }}
+          {{ if .links.x }}
+            <a class="pitch-people-links" href="{{ .links.x }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }} X"><i class="bi bi-twitter-x"></i></a>
+          {{ end }}
+          {{ if .links.youtube }}
+            <a class="pitch-people-links" href="{{ .links.youtube }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }} YouTube"><i class="bi bi-youtube"></i></a>
+          {{ end }}
         {{ end }}
         </div>
-        {{range .texts}}
-          <div class="pitch-people-text">{{.}}</div>
-        {{end}}
+        {{ range .texts }}
+          <div class="pitch-people-text">{{ . }}</div>
+        {{ end }}
       </div>
     </div>
     {{ end }}
     </div>
   {{ end }}
 
-  {{/*  sequence  */}}
   {{ if .sequence }}
     <ol class="pitch-sequence">
     {{ range .sequence }}
@@ -122,23 +72,14 @@
 
   {{ if .posttexts }}
     {{ range .posttexts }}
-      <div class="pitch-text"> {{. | markdownify }} </div>
+      <div class="pitch-text">{{ . | markdownify }}</div>
     {{ end }}
   {{ end }}
 
   {{ if .ctas }}
     <div class="pitch-ctas">
-      {{partial "pitch/ctas.html" .ctas}}
+      {{ partial "pitch/ctas.html" .ctas }}
     </div>
   {{ end }}
 </div>
-
-{{/*  experimental  */}}
-<dialog id="dialog" style="z-index: 20; width:100vw; height:100vh; border:0px; margin:0px;">
-
-</dialog>
-<script>
-d = document.querySelector('#dialog')
-</script>
-
 {{ end }}

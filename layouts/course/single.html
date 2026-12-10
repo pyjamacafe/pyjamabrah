@@ -1,12 +1,15 @@
+{{ define "head_extra" }}
+  {{- $bundleCSS := partialCached "css-bundle.html" . -}}
+  <link rel="stylesheet" href="{{ $bundleCSS.RelPermalink }}" integrity="{{ $bundleCSS.Data.Integrity }}" />
+{{ end }}
+
 {{ define "main" }}
-  <link rel="stylesheet" href="{{ printf "css/%s/bundle/bundle.css" (partial "theme-name.html" .) | relURL }}">
-  {{/*  Filter the Data source  */}}
-  {{$courses := partial "course/course-map.html" . }}
-  {{$bundle := (index $courses .Params.source) }}
-  {{$courselist := $courses }}
+  {{- $page := . -}}
+  {{$courses := partialCached "course/course-map.html" . }}
+  {{$bundle := index $courses .Params.source }}
   {{$faqs := ""}}
   {{if $bundle.faqs}}
-  {{$faqs = (index .Site.Data.faqs $bundle.faqs) }}
+  {{$faqs = index .Site.Data.faqs $bundle.faqs }}
   {{end}}
   <main class="bundle-container">
     <div class="bundle-info-container">
@@ -21,7 +24,7 @@
 
       {{ if $bundle.infographic }}
       <div class="bundle-landing-infographic">
-        <img loading="lazy" src="{{$bundle.infographic}}"/>
+        {{ partial "img.html" (dict "src" $bundle.infographic "page" $page "alt" $bundle.title "width" 1200 "eager" true "priority" "high") }}
       </div>
       {{ end }}
 
@@ -47,9 +50,9 @@
       {{ end }}
 
       <div class="bundle-landing-general-info-container">
-      <span class="bi bi-exclamation-circle-fill"></span><span>Last Updated: {{$bundle.date}}</span>|
-      <span class="bi bi-globe"></span><span>{{ $bundle.language }}</span>|
-      <span class="bi bi bi-clock"></span><span><b>{{ $bundle.access }}</b></span> Access.
+        <span class="bi bi-exclamation-circle-fill"></span><span>Last Updated: {{$bundle.date}}</span>|
+        <span class="bi bi-globe"></span><span>{{ $bundle.language }}</span>|
+        <span class="bi bi-clock"></span><span><b>{{ $bundle.access }}</b></span> Access.
       </div>
 
       {{ if $bundle.highlights }}
@@ -67,7 +70,6 @@
       {{ end }}
 
       <div class="bundle-landing-section-title">Details of Content</div>
-      {{/*  <p>Explore the detailed list of lectures included in each course.</p>  */}}
       {{ range $bundle.contents }}
         <div class="bundle-landing-course-details-dialog-section-container">
         <div class="bundle-landing-course-details-dialog-section-title">
@@ -80,14 +82,14 @@
         {{ range .section.chapters }}
           <div class="bundle-landing-course-details-dialog-section-chapter">
             {{if eq .chapter.type "file"}}
-            <span class="bi bi-file-earmark bundle-landing-icon">&nbsp</span>
+            <span class="bi bi-file-earmark bundle-landing-icon">&nbsp;</span>
             {{ else }}
-            <span class="bi bi-play-btn bundle-landing-icon">&nbsp</span>
+            <span class="bi bi-play-btn bundle-landing-icon">&nbsp;</span>
             {{end}}
             {{.chapter.title}}
           </div>
           {{ if .chapter.preview }}
-                  {{ partial "course/yt-preview.html" .chapter.preview}}
+            {{ partial "course/yt-preview.html" .chapter.preview}}
           {{ end }}
         {{ end }}
         </div>
@@ -105,7 +107,7 @@
       <div class="bundle-landing-section-title">Sample Certificate</div>
       <div class="bundle-course-sample-certificate">
         <figure>
-        <img loading="lazy" src="{{$bundle.sampleCertificate}}"/>
+          {{ partial "img.html" (dict "src" $bundle.sampleCertificate "page" $page "alt" "Sample Certificate" "width" 1000) }}
         </figure>
         <div class="bundle-course-sample-certificate-caption">Earn a certificate for every technical track by completing 95% of the course work.</div>
       </div>
@@ -138,7 +140,7 @@
         <div class="bundle-landing-faq-a">{{. | markdownify}}</div>
         <br/>
         {{end}}
-        {{ $counter = (add $counter 1)}}
+        {{ $counter = add $counter 1 }}
       {{ end }}
       </div>
       {{end}}
@@ -166,9 +168,7 @@
             {{ end }}
             <div class="bundle-landing-footer-sticky-ctas">
               {{ range $bundle.sticky.ctas }}
-                <a href="{{ .link }}" target="_blank">
-                  <button class="bundle-landing-footer-sticky-cta-button {{if .primary}}bundle-landing-footer-sticky-cta-button-primary{{end}}">{{ .text }}</button>
-                </a>
+                <a href="{{ .link }}" target="_blank" rel="noopener noreferrer" class="bundle-landing-footer-sticky-cta-button {{if .primary}}bundle-landing-footer-sticky-cta-button-primary{{end}}">{{ .text }}</a>
               {{ end }}
             </div>
           {{ end }}
@@ -178,5 +178,5 @@
     {{ partial "course/sidebar-card.html" $bundle }}
   </main>
   {{ if $bundle.pricing }}{{ partial "bundle-pricing-js.html" $bundle }}{{ end }}
-  {{ partial "bundle-fade.html" . }}
+  {{ partialCached "bundle-fade.html" . }}
 {{ end }}

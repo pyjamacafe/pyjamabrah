@@ -26,7 +26,7 @@
       {{- if gt (len $desc) 150 }}{{ $desc = printf "%s..." ((slicestr $desc 0 150) | strings.TrimRight " ") }}{{ end -}}
       <div onclick="openDialog('{{ $c.id }}')" class="bundle-course-card">
         <div class="bundle-course-card-cover">
-          <img loading="lazy" src="{{ $c.cover }}"/>
+          {{ partial "img.html" (dict "src" $c.cover "alt" $c.title "width" 480) }}
         </div>
         <div class="bundle-course-card-title">{{ $c.title }}</div>
         <div class="bundle-course-card-description">{{ $c.subtitle | markdownify }}</div>
@@ -41,7 +41,7 @@
       {{- if gt (len $desc) 150 }}{{ $desc = printf "%s..." ((slicestr $desc 0 150) | strings.TrimRight " ") }}{{ end -}}
       <div onclick="openDialog('{{ $c.id }}')" class="bundle-course-card">
         <div class="bundle-course-card-cover">
-          <img loading="lazy" src="{{ $c.cover }}"/>
+          {{ partial "img.html" (dict "src" $c.cover "alt" $c.title "width" 480) }}
         </div>
         <div class="bundle-course-card-title">{{ $c.title }}</div>
         <div class="bundle-course-card-description">{{ $c.subtitle | markdownify }}</div>

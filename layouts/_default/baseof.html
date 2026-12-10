@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
-  {{ partial "head.html" . }}
+  {{- $noop := .WordCount -}}
+  <head>
+    {{ partial "head.html" . }}
+    {{ block "head_extra" . }}{{ end }}
+  </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe loading="lazy" src="https://www.googletagmanager.com/ns.html?id=GTM-W9GBJJKZ"
-      height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
     <div id="root">
-      {{ partial "header.html" . }}
+      {{ partialCached "header.html" . }}
       <div id="content">
         {{ block "main" . }}{{ end }}
       </div>
-      {{ partial "form.html" . }}
-      {{ partial "footer.html" . }}
+      {{ partialCached "form.html" . }}
+      {{ partialCached "footer.html" . }}
     </div>
   </body>
 </html>

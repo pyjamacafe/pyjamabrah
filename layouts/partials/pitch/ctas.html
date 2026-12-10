@@ -1,7 +1,6 @@
-{{with .}}
+{{ with . }}
 {{ range . }}
-<a href="{{ .link }}" target="_blank">
-  <button class="pitch-cta-button {{if .primary}}pitch-cta-button-primary{{end}}">{{ .text }}</button>
-</a>
+{{- $isExternal := or (hasPrefix .link "http://") (hasPrefix .link "https://") -}}
+<a href="{{ .link }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }} class="pitch-cta-button {{ if .primary }}pitch-cta-button-primary{{ end }}">{{ .text }}</a>
 {{ end }}
-{{end}}
+{{ end }}

@@ -1,8 +1,32 @@
-<!-- Comments -->
-<script src="https://utteranc.es/client.js"
-        repo="pyjamabrah/pyjamabrah"
-        issue-term="pathname"
-        theme="preferred-color-scheme"
-        crossorigin="anonymous"
-        async>
+<!-- Comments (lazy-loaded near viewport) -->
+<div id="utterances-container"></div>
+<script>
+  (function () {
+    var container = document.getElementById("utterances-container");
+    if (!container) return;
+    var loaded = false;
+    function loadUtterances() {
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement("script");
+      s.src = "https://utteranc.es/client.js";
+      s.setAttribute("repo", "pyjamabrah/pyjamabrah");
+      s.setAttribute("issue-term", "pathname");
+      s.setAttribute("theme", "github-dark");
+      s.setAttribute("crossorigin", "anonymous");
+      s.async = true;
+      container.appendChild(s);
+    }
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) {
+          loadUtterances();
+          io.disconnect();
+        }
+      }, { rootMargin: "400px 0px", threshold: 0 });
+      io.observe(container);
+    } else {
+      loadUtterances();
+    }
+  })();
 </script>

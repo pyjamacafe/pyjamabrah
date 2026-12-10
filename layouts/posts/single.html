@@ -1,12 +1,16 @@
+{{ define "head_extra" }}
+  {{- $bundleCSS := partialCached "css-bundle.html" . -}}
+  <link rel="stylesheet" href="{{ $bundleCSS.RelPermalink }}" integrity="{{ $bundleCSS.Data.Integrity }}" />
+{{ end }}
+
 {{ define "main" }}
   {{ $sidebarKey := or .Params.sidebar "library" }}
   {{ $card := index .Site.Data.bundle $sidebarKey }}
-  {{ if not $card }}{{ $card = index (partial "course/course-map.html" .) $sidebarKey }}{{ end }}
+  {{ if not $card }}{{ $card = index (partialCached "course/course-map.html" .) $sidebarKey }}{{ end }}
   {{ if not $card }}{{ $card = index .Site.Data.bundle "library" }}{{ end }}
   {{ $explore := "" }}
   {{ with .Site.GetPage (printf "/bundle/%s" $sidebarKey) }}{{ $explore = .RelPermalink }}{{ end }}
   {{ if not $explore }}{{ with .Site.GetPage (printf "/course/%s" $sidebarKey) }}{{ $explore = .RelPermalink }}{{ end }}{{ end }}
-  <link rel="stylesheet" href="{{ printf "css/%s/bundle/bundle.css" (partial "theme-name.html" .) | relURL }}">
   <main>
     <article>
       <div class="content post-container">
@@ -20,21 +24,12 @@
           {{ with .Params.subtitle }}<h3 class="subtitle">{{ . }}</h3>{{ end }}
           {{ partial "postMetaDetailed.html" . }}
           {{ .Content }}
-          {{ partial "comments.html" }}
+          {{ partialCached "comments.html" . }}
         </div>
         {{ partial "course/sidebar-card.html" (dict "card" $card "explore" $explore) }}
       </div>
     </article>
   </main>
   {{ if $card.pricing }}{{ partial "bundle-pricing-js.html" $card }}{{ end }}
-  {{ partial "code-block.html" . }}
-  {{ partial "callouts.html" . }}
-  <script>
-    // TODO: Fetch author details from GitHub and populate it on the fly
-    {{/*  document.addEventListener('DOMContentLoaded', function() {
-      const authorDetails = document.getElementById("{{.Params.author}}");
-      author = document.createTextNode("By: {{.Params.author}}");
-      authorDetails.appendChild(author);
-    }, false);  */}}
-  </script>
+  {{ partialCached "code-block.html" . }}
 {{ end }}

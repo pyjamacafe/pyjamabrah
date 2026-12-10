@@ -1,8 +1,12 @@
+{{ define "head_extra" }}
+  {{- $bundleCSS := partialCached "css-bundle.html" . -}}
+  <link rel="stylesheet" href="{{ $bundleCSS.RelPermalink }}" integrity="{{ $bundleCSS.Data.Integrity }}" />
+{{ end }}
+
 {{ define "main" }}
-  <link rel="stylesheet" href="{{ printf "css/%s/bundle/bundle.css" (partial "theme-name.html" .) | relURL }}">
-  {{/*  Filter the Data source  */}}
-  {{$bundle := (index .Site.Data.bundle .Params.source) }}
-  {{$courselist := partial "course/course-map.html" . }}
+  {{- $page := . -}}
+  {{$bundle := index .Site.Data.bundle .Params.source }}
+  {{$courselist := partialCached "course/course-map.html" . }}
   {{/* Normalize "courses": a flat list of ids OR a list of tracks ({title, description, id, courses}). */}}
   {{ $isFlat := false }}
   {{ $tracks := slice }}
@@ -16,7 +20,7 @@
   {{ end }}
   {{ $allCourses := slice }}
   {{ range $tracks }}{{ range .courses }}{{ $allCourses = $allCourses | append . }}{{ end }}{{ end }}
-  {{$faqs := (index .Site.Data.faqs $bundle.faqs) }}
+  {{$faqs := index .Site.Data.faqs $bundle.faqs }}
 
   <main class="bundle-container">
     <div class="bundle-info-container">
@@ -51,16 +55,24 @@
       {{ end }}
 
       <div class="bundle-landing-general-info-container">
-      <span class="bi bi-exclamation-circle-fill"></span><span>Last Updated: {{$bundle.date}}</span>|
-      <span class="bi bi-globe"></span><span>{{ $bundle.language }}</span>|
-      <span class="bi bi bi-clock"></span><span><b>{{ $bundle.access }}</b></span> Access.
+        <span class="bi bi-exclamation-circle-fill"></span><span>Last Updated: {{$bundle.date}}</span>|
+        <span class="bi bi-globe"></span><span>{{ $bundle.language }}</span>|
+        <span class="bi bi-clock"></span><span><b>{{ $bundle.access }}</b></span> Access.
       </div>
 
       {{ if $bundle.carousel }}
       {{ with .Resources.Match "carousel/*" }}
       <div class="bundle-landing-carousel" data-carousel>
         {{ range $i, $img := . }}
-        <img loading="lazy" class="bundle-landing-carousel-slide{{ if eq $i 0 }} is-active{{ end }}" src="{{ $img.RelPermalink }}" alt="{{ $img.Name }}"/>
+          {{ partial "img.html" (dict
+            "src" $img
+            "alt" (printf "%s preview %d" $bundle.title (add $i 1))
+            "width" 1200
+            "eager" (eq $i 0)
+            "priority" (cond (eq $i 0) "high" "")
+            "deferSrc" (gt $i 0)
+            "class" (cond (eq $i 0) "bundle-landing-carousel-slide is-active" "bundle-landing-carousel-slide deferred-card-img")
+          ) }}
         {{ end }}
       </div>
       {{ end }}
@@ -68,7 +80,7 @@
 
       {{ if $bundle.infographic }}
       <div class="bundle-landing-introduction">
-        <img loading="lazy" src="{{$bundle.infographic}}"/>
+        {{ partial "img.html" (dict "src" $bundle.infographic "page" $page "alt" $bundle.title "width" 1200) }}
       </div>
       {{ end }}
 
@@ -89,11 +101,11 @@
       {{ partial "course/course-grid.html" (dict "ids" .courses "courselist" $courselist) }}
       {{ end }}
       {{ range $allCourses }}
-        {{$c := (index $courselist .) }}
+        {{$c := index $courselist . }}
         {{$d := merge $c $bundle.sticky }}
         {{partial "course/dialog.html" $d}}
       {{ end }}
-      {{partial "course/dialog-js.html"}}
+      {{partialCached "course/dialog-js.html" . }}
       {{ end }}
 
       {{ if $bundle.highlights }}
@@ -120,8 +132,8 @@
           {{ end }}
         {{ end }}
         {{ range .courses }}
-          {{ $counter = (add $counter 1)}}
-          {{ $c := (index $courselist .) }}
+          {{ $counter = add $counter 1 }}
+          {{ $c := index $courselist . }}
           <span id="{{$c.id}}"></span>
           {{ if ne $bundle.tableOfContents false }}
           <div class="bundle-landing-course-details is-open">
@@ -132,7 +144,7 @@
             </div>
             <div class="bundle-landing-course-details-container">
               <div class="bundle-landing-course-details-cover">
-                <img loading="lazy" src="{{$c.cover}}"/>
+                {{ partial "img.html" (dict "src" $c.cover "alt" $c.title "width" 640) }}
               </div>
               <div class="bundle-landing-course-details-highlights">
                 {{range $c.introduction }}
@@ -145,23 +157,23 @@
               <div class="bundle-landing-toc-content">
                 {{range $c.contents }}
                 <div class="bundle-landing-toc-entry-section">
-                <div class="bundle-landing-toc-entry-details-title">{{.section.title}}</div>
-                <ul class="bundle-landing-toc-entry-details-chapter-list">
-                <p>{{.section.description}}</p>
-                {{range .section.chapters}}
-                  <div class="bundle-landing-course-details-dialog-section-chapter">
-                  {{if eq .chapter.type "file"}}
-                  <span class="bi bi-file-earmark bundle-landing-icon">&nbsp</span>
-                  {{ else }}
-                  <span class="bi bi-play-btn bundle-landing-icon">&nbsp</span>
-                  {{end}}
-                  {{.chapter.title}}
+                  <div class="bundle-landing-toc-entry-details-title">{{.section.title}}</div>
+                  <div class="bundle-landing-toc-entry-details-chapter-list">
+                    {{ with .section.description }}<p>{{ . }}</p>{{ end }}
+                    {{range .section.chapters}}
+                      <div class="bundle-landing-course-details-dialog-section-chapter">
+                      {{if eq .chapter.type "file"}}
+                      <span class="bi bi-file-earmark bundle-landing-icon">&nbsp;</span>
+                      {{ else }}
+                      <span class="bi bi-play-btn bundle-landing-icon">&nbsp;</span>
+                      {{end}}
+                      {{.chapter.title}}
+                      </div>
+                      {{ if .chapter.preview }}
+                        {{ partial "course/yt-preview.html" .chapter.preview}}
+                      {{ end }}
+                    {{end}}
                   </div>
-                  {{ if .chapter.preview }}
-                    {{ partial "course/yt-preview.html" .chapter.preview}}
-                  {{ end }}
-                {{end}}
-                </ul>
                 </div>
                 {{ end }}
               </div>
@@ -170,7 +182,6 @@
           {{ end }}
         {{ end }}
       {{ end }}
-
 
       {{ if $bundle.learnings }}
       <div class="bundle-landing-section-title">What you will learn</div>
@@ -187,7 +198,7 @@
       <div class="bundle-landing-section-title">Sample Certificate</div>
       <div class="bundle-course-sample-certificate">
         <figure>
-        <img loading="lazy" src="{{$bundle.sampleCertificate}}"/>
+          {{ partial "img.html" (dict "src" $bundle.sampleCertificate "page" $page "alt" "Sample Certificate" "width" 1000) }}
         </figure>
         <div class="bundle-course-sample-certificate-caption">Earn a certificate for every technical track by completing 95% of the course work.</div>
       </div>
@@ -227,7 +238,7 @@
         <div class="bundle-landing-faq-a">{{. | markdownify}}</div>
         <br/>
         {{end}}
-        {{ $counter = (add $counter 1)}}
+        {{ $counter = add $counter 1 }}
       {{ end }}
       </div>
 
@@ -241,23 +252,19 @@
             {{ end }}
             {{ if and $bundle.sticky.discount $bundle.sticky.discount.percent }}
               <div class="bundle-landing-footer-sticky-text">
-                <b class="bundle-landing-discount-text">{{$bundle.sticky.discount.percent}}</b>Discount applied at the checkout!</div>
+                <b class="bundle-landing-discount-text">{{$bundle.sticky.discount.percent}}</b> Discount applied at the checkout!</div>
             {{ end }}
-            {{ if $bundle.sticky.ctas }}
+            {{ if $bundle.pricing }}
             <div class="bundle-cta-footer">
-              {{ if $bundle.pricing }}
               <span class="bundle-cta-price">
                 <s class="bundle-cta-original"></s>
                 <b class="bundle-cta-discounted"></b>
               </span>
-              {{ end }}
             </div>
             {{ end }}
             <div class="bundle-landing-footer-sticky-ctas">
               {{ range $bundle.sticky.ctas }}
-                <a href="{{ .link }}" target="_blank">
-                  <button class="bundle-landing-footer-sticky-cta-button {{if .primary}}bundle-landing-footer-sticky-cta-button-primary{{end}}">{{ .text }}</button>
-                </a>
+                <a href="{{ .link }}" target="_blank" rel="noopener noreferrer" class="bundle-landing-footer-sticky-cta-button {{if .primary}}bundle-landing-footer-sticky-cta-button-primary{{end}}">{{ .text }}</a>
               {{ end }}
             </div>
           {{ end }}
@@ -267,76 +274,70 @@
     {{ partial "course/sidebar-card.html" $bundle }}
   </main>
 <script>
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function () {
+  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-document.querySelectorAll('[data-carousel]').forEach(function (carousel) {
-  const slides = carousel.querySelectorAll('.bundle-landing-carousel-slide');
-  if (slides.length < 2 || prefersReducedMotion) return;
-  let current = 0;
-  setInterval(function () {
-    slides[current].classList.remove('is-active');
-    current = (current + 1) % slides.length;
-    slides[current].classList.add('is-active');
-  }, 4000);
-});
-
-function openTocFromHash() {
-  const hash = window.location.hash;
-  if (!hash || hash.length < 2) return;
-  const anchor = document.getElementById(decodeURIComponent(hash.slice(1)));
-  if (!anchor) return;
-  const details = anchor.nextElementSibling;
-  if (details && details.classList && details.classList.contains('bundle-landing-course-details')) {
-    details.classList.add('is-open');
-  }
-}
-
-openTocFromHash();
-window.addEventListener('hashchange', openTocFromHash);
-window.addEventListener('DOMContentLoaded', openTocFromHash);
-
-const fadeSections = document.querySelectorAll('.bundle-info-container > :not(.bundle-landing-footer-sticky), .bundle-landing-course-details-dialog-section-container, .bundle-landing-toc-entry-section, .bundle-sidebar-card');
-
-if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-  fadeSections.forEach(section => {
-    section.classList.add('fade-section');
-    section.classList.add('fade-in');
-  });
-} else {
-  fadeSections.forEach(section => section.classList.add('fade-section'));
-  const fadeObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      entry.target.classList.toggle('fade-in', entry.isIntersecting);
-    });
-  }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
-  fadeSections.forEach(section => fadeObserver.observe(section));
-}
-
-const courseRows = Array.from(document.querySelectorAll('.bundle-course-row-track'));
-if (courseRows.length && !prefersReducedMotion) {
-  let rafId = null;
-  const applyParallax = () => {
-    const vh = window.innerHeight;
-    courseRows.forEach((row, i) => {
-      const rect = row.getBoundingClientRect();
-      const center = rect.top + rect.height / 2;
-      const delta = center - vh / 2;
-      const maxShift = 60;
-      const direction = i % 2 === 0 ? 1 : -1;
-      const shift = Math.max(-maxShift, Math.min(maxShift, delta * 0.08)) * direction;
-      row.style.transform = `translateX(${shift}px)`;
-    });
-    rafId = null;
-  };
-  const onScroll = () => {
-    if (!rafId) {
-      rafId = requestAnimationFrame(applyParallax);
+  function hydrateSlide(img) {
+    if (img && img.hasAttribute('data-src')) {
+      img.src = img.getAttribute('data-src');
+      img.removeAttribute('data-src');
     }
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  applyParallax();
-}
+  }
+
+  document.querySelectorAll('[data-carousel]').forEach(function (carousel) {
+    var slides = carousel.querySelectorAll('.bundle-landing-carousel-slide');
+    if (slides.length < 2 || prefersReducedMotion) return;
+    var current = 0;
+    hydrateSlide(slides[1]);
+    setInterval(function () {
+      slides[current].classList.remove('is-active');
+      current = (current + 1) % slides.length;
+      hydrateSlide(slides[current]);
+      slides[current].classList.add('is-active');
+      hydrateSlide(slides[(current + 1) % slides.length]);
+    }, 4000);
+  });
+
+  function openTocFromHash() {
+    var hash = window.location.hash;
+    if (!hash || hash.length < 2) return;
+    var anchor = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!anchor) return;
+    var details = anchor.nextElementSibling;
+    if (details && details.classList && details.classList.contains('bundle-landing-course-details')) {
+      details.classList.add('is-open');
+    }
+  }
+
+  openTocFromHash();
+  window.addEventListener('hashchange', openTocFromHash);
+  window.addEventListener('DOMContentLoaded', openTocFromHash);
+
+  var courseRows = Array.from(document.querySelectorAll('.bundle-course-row-track'));
+  if (courseRows.length && !prefersReducedMotion) {
+    var rafId = null;
+    var applyParallax = function () {
+      var vh = window.innerHeight;
+      var shifts = courseRows.map(function (row, i) {
+        var rect = row.getBoundingClientRect();
+        var delta = (rect.top + rect.height / 2) - vh / 2;
+        var direction = i % 2 === 0 ? 1 : -1;
+        return Math.max(-60, Math.min(60, delta * 0.08)) * direction;
+      });
+      courseRows.forEach(function (row, i) {
+        row.style.transform = 'translateX(' + shifts[i] + 'px)';
+      });
+      rafId = null;
+    };
+    var onScroll = function () {
+      if (!rafId) rafId = requestAnimationFrame(applyParallax);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    applyParallax();
+  }
+})();
 </script>
-{{ partial "bundle-pricing-js.html" $bundle }}
+{{ partialCached "bundle-fade.html" . }}
+{{ if $bundle.pricing }}{{ partial "bundle-pricing-js.html" $bundle }}{{ end }}
 {{ end }}

@@ -3,16 +3,16 @@
   <div class="bottom-banner">
     {{ if .Site.Params.social }}
     <div id="social">
-      {{ range $i, $e := .Site.Params.social }}
-        <a href="{{ .url }}" target="_blank"> <i class="bi bi-{{ .name }}"></i></a>
+      {{ range .Site.Params.social }}
+        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }}"><i class="bi bi-{{ .name }}" aria-hidden="true"></i></a>
       {{ end }}
     </div>
     {{ end }}
     {{ if .Site.Params.legal }}
-    <div id="social">
+    <div id="legal-links">
       {{ range $i, $e := .Site.Params.legal }}
         {{ if $i }} | {{ end }}
-        <a href="{{ .url }}" target="_blank">{{ .name }}</a>
+        <a href="{{ .url }}">{{ .name }}</a>
       {{ end }}
     </div>
     {{ end }}
@@ -20,43 +20,18 @@
         Location: {{ default "Bangalore - 560016" .Site.Params.address }}
     </div>
     <div class="copyright">
-      Copyright © {{ now.Format "2006"}}
-      <a href="{{ .Site.BaseURL }}"><strong>{{ default "Blog Author" .Site.Params.Author }}</strong></a>.
+      Copyright © {{ now.Format "2006" }}
+      <a href="{{ .Site.Home.RelPermalink }}"><strong>{{ default "Blog Author" .Site.Params.Author }}</strong></a>.
     </div>
 
-  <span class="builtWith">
-    Built with
-    <a href="http://www.gohugo.io/">Hugo</a>,
-    &
-    <a href="https://gitlab.com/ian-s-mcb/smigle-hugo-theme">smigle</a>.
-  </span>
+    <span class="builtWith">
+      Built with <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer">Hugo</a>.
+    </span>
   </div>
 </footer>
 
-<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-<!-- Image loading shimmer: show a shine on the image placeholder while the
-     image is still downloading, remove it once loaded -->
-<script>
-  (function () {
-    function markImagesLoading() {
-      var imgs = document.querySelectorAll('img');
-      for (var i = 0; i < imgs.length; i++) {
-        var img = imgs[i];
-        if (img.complete && img.naturalWidth > 0) continue;
-        img.classList.add('img-loading');
-        img.addEventListener('load', function () { this.classList.remove('img-loading'); });
-        img.addEventListener('error', function () { this.classList.remove('img-loading'); });
-      }
-    }
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', markImagesLoading);
-    } else {
-      markImagesLoading();
-    }
-  })();
-</script>
 <!-- Lazy-load embeds: viewport-deferred images/iframes (data-src -> src),
-     and a click-to-play facade for YouTube previews. -->
+     click-to-play facade for YouTube previews, and deferred SendFox script. -->
 <script>
   (function () {
     function activate(el) {
@@ -76,8 +51,6 @@
       }
     }
 
-    /* YouTube previews: strict click-to-play. Nothing loads until the user
-       actually taps the play button on the thumbnail facade. */
     document.querySelectorAll(".yt-preview-placeholder").forEach(function (ph) {
       ph.addEventListener("click", function () {
         var frame = ph.querySelector(".yt-preview-frame");
@@ -85,9 +58,7 @@
       });
     });
 
-    /* Everything else (thumbnails, bare preview iframes): swapped in once
-       the element nears the viewport. */
-    var els = document.querySelectorAll("iframe[data-src]:not(.yt-preview-frame), img[data-src]");
+    var els = document.querySelectorAll("iframe[data-src]:not(.yt-preview-frame), img[data-src]:not(.deferred-card-img)");
     if ("IntersectionObserver" in window && els.length) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
@@ -101,44 +72,57 @@
     } else {
       els.forEach(activate);
     }
+
+    /* Defer SendFox form.js (+ reCAPTCHA) until the footer newsletter enters viewport or focus */
+    var newsletter = document.getElementById("newsletter");
+    var sendfoxLoaded = false;
+    function loadSendfox() {
+      if (sendfoxLoaded) return;
+      sendfoxLoaded = true;
+      var s = document.createElement("script");
+      s.src = "https://cdn.sendfox.com/js/form.js";
+      s.charset = "utf-8";
+      s.defer = true;
+      document.head.appendChild(s);
+    }
+    if (newsletter) {
+      newsletter.addEventListener("focusin", loadSendfox, { once: true });
+      if ("IntersectionObserver" in window) {
+        var sfIo = new IntersectionObserver(function (entries) {
+          if (entries.some(function (e) { return e.isIntersecting; })) {
+            loadSendfox();
+            sfIo.disconnect();
+          }
+        }, { rootMargin: "300px 0px", threshold: 0 });
+        sfIo.observe(newsletter);
+      } else {
+        loadSendfox();
+      }
+    }
+
+    /* Lightweight brand title typing animation (replaces external typed.js) */
+    var typedEl = document.getElementById("typed-title");
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (typedEl && !reduceMotion) {
+      var prefix = "Pyjama";
+      var oldSuffix = "Brah";
+      var newSuffix = "Cafe";
+      var step = 0;
+      var phases = [];
+      for (var i = 1; i <= prefix.length + oldSuffix.length; i++) {
+        phases.push(prefix.concat(oldSuffix).slice(0, i));
+      }
+      for (var j = oldSuffix.length - 1; j >= 0; j--) {
+        phases.push(prefix + oldSuffix.slice(0, j));
+      }
+      for (var k = 1; k <= newSuffix.length; k++) {
+        phases.push(prefix + '<span style="color:var(--cafe)">' + newSuffix.slice(0, k) + "</span>");
+      }
+      typedEl.textContent = "";
+      var timer = setInterval(function () {
+        typedEl.innerHTML = phases[step++];
+        if (step >= phases.length) clearInterval(timer);
+      }, 55);
+    }
   })();
-</script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-TZHQ8TM7S2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-TZHQ8TM7S2');
-</script>
-<!-- Setup and start animation! -->
-<script>
-  var typed = new Typed('#typed-title', {
-    strings: ['PyjamaBrah', 'Pyjama<span style="color:var(--cafe)">Cafe</span>'],
-    typeSpeed: 50,
-    cursorChar: "_",
-  });
-</script>
-
-<!-- playr -->
-<script src="https://cdn.plyr.io/3.7.8/plyr.js"></script>
-<script>
-  const player = new Plyr('#player', {
-    youtube: {
-        rel: 0,
-        showinfo: 0,
-        iv_load_policy: 3,
-        modestbranding: 0
-    },
-    controls: [
-        'play-large', 'play', 'progress', 'current-time',
-        'mute', 'volume', 'settings', 'fullscreen'
-    ],
-    settings: ['speed'],
-    speed: {
-        selected: 1.25,
-        options: [0.5, 0.75, 1, 1.25, 1.5, 2]
-    },
-  });
 </script>

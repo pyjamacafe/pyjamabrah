@@ -1,0 +1,74 @@
+{{- /* Universal Hugo Pipes WebP image renderer.
+   Params:
+     src      (string or Resource, required)
+     page     (Page, optional — resolves page-bundle resources like team.png or post covers)
+     alt      (string, optional)
+     class    (string, optional)
+     width    (int, optional, default 800 — max output width in px)
+     eager    (bool, optional, default false)
+     priority (string, optional — e.g. "high")
+     deferSrc (bool, optional — emit data-src instead of src for JS-revealed cards/slides)
+*/ -}}
+{{- $src := .src -}}
+{{- $page := .page -}}
+{{- $alt := .alt | default "" -}}
+{{- $class := .class | default "" -}}
+{{- $maxW := int (.width | default 800) -}}
+{{- $eager := .eager | default false -}}
+{{- $priority := .priority | default "" -}}
+{{- $deferSrc := .deferSrc | default false -}}
+
+{{- $res := "" -}}
+{{- $url := "" -}}
+
+{{- if and $src (not (reflect.IsMap $src)) -}}
+  {{- if eq (printf "%T" $src) "string" -}}
+    {{- $clean := strings.TrimPrefix "/" $src -}}
+    {{- if and $page (not (hasPrefix $src "http")) -}}
+      {{- with $page.Resources.GetMatch $clean -}}
+        {{- $res = . -}}
+      {{- else -}}
+        {{- if not (hasPrefix $clean "images/") -}}
+          {{- with $page.Resources.GetMatch (path.Base $clean) -}}
+            {{- $res = . -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if and (not $res) (not (hasPrefix $src "http")) -}}
+      {{- with resources.Get $clean -}}
+        {{- $res = . -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $url = $src -}}
+  {{- else -}}
+    {{- $res = $src -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $outW := 0 -}}
+{{- $outH := 0 -}}
+{{- if $res -}}
+  {{- if and (eq $res.MediaType.MainType "image") (ne $res.MediaType.SubType "svg") (ne $res.MediaType.SubType "gif") -}}
+    {{- $w := $maxW -}}
+    {{- if lt $res.Width $w }}{{ $w = $res.Width }}{{ end -}}
+    {{- $processed := $res.Resize (printf "%dx webp q82" $w) -}}
+    {{- $url = $processed.RelPermalink -}}
+    {{- $outW = $processed.Width -}}
+    {{- $outH = $processed.Height -}}
+  {{- else -}}
+    {{- $url = $res.RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if $url -}}
+<img
+  {{- with $class }} class="{{ . }}"{{ end }}
+  {{- if $deferSrc }} data-src="{{ $url }}"{{ else }} src="{{ $url }}"{{ end }}
+  {{- if gt $outW 0 }} width="{{ $outW }}" height="{{ $outH }}"{{ end }}
+  alt="{{ $alt }}"
+  {{- if not $deferSrc }} loading="{{ if $eager }}eager{{ else }}lazy{{ end }}"{{ end }}
+  decoding="async"
+  {{- with $priority }} fetchpriority="{{ . }}"{{ end }}
+/>
+{{- end -}}

@@ -1,10 +1,10 @@
 {{ with . }}
 <div class="bundle-hw-collection-container">
-  {{ range .}}
+  {{ range . }}
     <div class="bundle-hw-card">
-      <img loading="lazy" src="{{.image}}"/>
-      <div class="bundle-hw-card-title">{{.title | markdownify}}</div>
-      <div class="bundle-hw-card-description">{{.description | markdownify }}</div>
+      {{ partial "img.html" (dict "src" .image "alt" .title "width" 480) }}
+      <div class="bundle-hw-card-title">{{ .title | markdownify }}</div>
+      <div class="bundle-hw-card-description">{{ .description | markdownify }}</div>
     </div>
   {{ end }}
 </div>

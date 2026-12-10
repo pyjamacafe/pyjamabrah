@@ -1,0 +1,251 @@
+/* =====================================================================
+   Terminal / CRT theme overrides
+   ===================================================================== */
+
+* {
+  border-radius: 0 !important;
+}
+
+::selection {
+  background-color: var(--tick-green);
+  color: #000;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 1px solid var(--tick-green);
+  outline-offset: 2px;
+}
+
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible),
+summary:focus:not(:focus-visible),
+input:focus:not(:focus-visible),
+select:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible),
+div[onclick]:focus:not(:focus-visible) {
+  outline: none;
+}
+
+#root {
+  font-family: "Zed Mono", monospace;
+}
+
+/* transparent parts of images inside content stay visible on dark theme */
+#content img {
+  background-color: #555555;
+  filter: brightness(0.7) contrast(1.2);
+}
+
+.bundle-info-container > .bundle-landing-videomessage-container {
+  border-color: #4a4a4a;
+}
+
+/* ---------- cards behave like ncurses panels ---------- */
+.bundle-course-card,
+.bundle-course-card-showcase,
+.bundle-sidebar-card,
+.bundle-hw-card {
+  box-shadow: none !important;
+  border: 1px solid var(--linecolor);
+}
+
+.bundle-course-card:hover,
+.bundle-course-card-showcase:hover {
+  box-shadow: none !important;
+  background-color: var(--syntax-border);
+}
+
+/* case-insensitive badge highlights on card hover */
+.bundle-course-card:hover [class*="bestseller" i],
+.bundle-course-card-showcase:hover [class*="bestseller" i],
+.post-card:hover [class*="bestseller" i] {
+  background-color: var(--theme-primary);
+  color: #000;
+  border-color: #000;
+}
+
+.bundle-course-card:hover [class*="beginner" i],
+.bundle-course-card:hover [class*="intermediate" i],
+.bundle-course-card:hover [class*="enrolled" i],
+.bundle-course-card:hover [class*="free" i],
+.bundle-course-card-showcase:hover [class*="beginner" i],
+.bundle-course-card-showcase:hover [class*="intermediate" i],
+.bundle-course-card-showcase:hover [class*="enrolled" i],
+.bundle-course-card-showcase:hover [class*="free" i],
+.post-card:hover [class*="beginner" i],
+.post-card:hover [class*="intermediate" i],
+.post-card:hover [class*="enrolled" i] {
+  background-color: #55ff55;
+  color: #000;
+  border-color: #000;
+}
+
+.bundle-course-card:hover [class*="advance" i],
+.bundle-course-card-showcase:hover [class*="advance" i],
+.post-card:hover [class*="advance" i] {
+  background-color: var(--cafe);
+  color: #000;
+  border-color: #000;
+}
+
+.bundle-landing-badge {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ---------- buttons & nav links ---------- */
+button,
+.menu-special,
+.menu-special:link,
+.menu-special:visited,
+.menu-special:active {
+  position: relative;
+  letter-spacing: 0.4px;
+  color: var(--syntax-comment);
+  background-color: transparent;
+  border: 1px solid var(--syntax-border);
+  box-shadow: none !important;
+}
+
+button:hover,
+.menu-special:hover {
+  background-color: var(--syntax-border);
+  color: var(--syntax-foreground) !important;
+  border-color: var(--syntax-border);
+  box-shadow: none !important;
+}
+
+button:hover *,
+.menu-special:hover * {
+  color: var(--syntax-foreground) !important;
+}
+
+/* ---------- form fields ---------- */
+input,
+select,
+textarea {
+  background-color: var(--bgcolor);
+  color: var(--fontcolor);
+  border: 1px solid var(--btn-border);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 1px solid var(--tick-green);
+  border-color: var(--tick-green);
+  box-shadow: 0 0 4px var(--tick-green);
+}
+
+#terms .term {
+  background-color: var(--dimcolor);
+  color: var(--fontcolor);
+  border: 1px solid var(--linecolor);
+}
+
+/* ---------- code windows ---------- */
+.code-block-lang {
+  font-weight: 600;
+}
+.code-block-lang::before {
+  content: "[";
+}
+.code-block-lang::after {
+  content: "]";
+}
+
+p > code,
+li > code {
+  background-color: var(--syntax-inline-bg);
+  color: var(--fontcolor);
+}
+
+/* ---------- terminal block cursor ---------- */
+.typed-cursor {
+  color: var(--tick-green);
+  animation: terminal-blink 1s step-end infinite;
+}
+
+@keyframes terminal-blink {
+  50% { opacity: 0; }
+  0%, 100% { opacity: 1; }
+}
+
+/* ---------- CRT scrollbars ---------- */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--linecolor) var(--bgcolor);
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bgcolor);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--linecolor);
+  border: 2px solid var(--bgcolor);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--tick-green);
+}
+
+/* ---------- CRT refresh beam: sweeps once and hides cleanly ---------- */
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  pointer-events: none;
+  z-index: 2147483647;
+  background: linear-gradient(
+    to right,
+    rgba(0, 255, 0, 0) 0%,
+    rgba(0, 255, 0, 0.22) 15%,
+    rgba(0, 255, 0, 0.22) 85%,
+    rgba(0, 255, 0, 0) 100%
+  );
+  box-shadow: 0 0 10px rgba(0, 255, 0, 0.25);
+  animation: crt-sweep 2.5s linear 1 forwards;
+}
+
+@keyframes crt-sweep {
+  0%   { transform: translateY(-2px); opacity: 1; }
+  95%  { opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after,
+  .typed-cursor {
+    animation: none;
+  }
+  body::after {
+    visibility: hidden;
+  }
+}
+
+/* ---------- homepage & blog post cards ---------- */
+.post-card {
+  border: 1px solid var(--linecolor);
+  box-shadow: none;
+  background-color: var(--dimcolor);
+}
+
+.post-card:hover {
+  box-shadow: none;
+  background-color: var(--syntax-border);
+  transform: none;
+}
+
+/* brand icon as a circular white-framed chip */
+#brand .icon {
+  max-height: 150px;
+  border-radius: 50% !important;
+  border: 1px white solid;
+}

@@ -1,0 +1,1 @@
+{{- return (resources.Get "css/bundle.css" | minify | resources.Fingerprint "sha256") -}}

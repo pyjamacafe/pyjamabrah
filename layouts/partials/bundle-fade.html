@@ -1,21 +1,23 @@
 <script>
 (function() {
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fadeSections = document.querySelectorAll('.bundle-info-container > :not(.bundle-landing-footer-sticky), .post-content > *, .bundle-landing-course-details-dialog-section-container, .bundle-landing-toc-entry-section, .bundle-sidebar-card');
+  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fadeSections = document.querySelectorAll('.bundle-info-container > :not(.bundle-landing-footer-sticky), .post-content > *, .bundle-landing-course-details-dialog-section-container, .bundle-landing-toc-entry-section, .bundle-sidebar-card');
 
   if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-    fadeSections.forEach(section => {
-      section.classList.add('fade-section');
-      section.classList.add('fade-in');
+    fadeSections.forEach(function (section) {
+      section.classList.add('fade-section', 'fade-in');
     });
   } else {
-    fadeSections.forEach(section => section.classList.add('fade-section'));
-    const fadeObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        entry.target.classList.toggle('fade-in', entry.isIntersecting);
+    fadeSections.forEach(function (section) { section.classList.add('fade-section'); });
+    var fadeObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('fade-in');
+          fadeObserver.unobserve(entry.target);
+        }
       });
-    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
-    fadeSections.forEach(section => fadeObserver.observe(section));
+    }, { threshold: 0, rootMargin: '0px 0px -5% 0px' });
+    fadeSections.forEach(function (section) { fadeObserver.observe(section); });
   }
 })();
 </script>

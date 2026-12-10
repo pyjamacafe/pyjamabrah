@@ -1,9 +1,3 @@
-[submodule "themes/smigle"]
-	path = themes/smigle
-	url = https://gitlab.com/ian-s-mcb/smigle-hugo-theme.git
 [submodule "content/posts"]
 	path = content/posts
 	url = git@github.com:pyjamabrah/pyjamabrah-community-contributions.git
-[submodule "cache"]
-	path = cache
-	url = git@github.com:pyjamabrah/cache.git
