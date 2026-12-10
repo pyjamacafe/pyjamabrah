@@ -1,23 +1,29 @@
 <script>
 (function() {
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fadeSections = document.querySelectorAll('.bundle-info-container > :not(.bundle-landing-footer-sticky), .post-content > *, .bundle-landing-course-details-dialog-section-container, .bundle-landing-toc-entry-section, .bundle-sidebar-card');
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
 
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-    fadeSections.forEach(function (section) {
-      section.classList.add('fade-section', 'fade-in');
+  var fadeSections = document.querySelectorAll('.bundle-info-container > :not(.bundle-landing-footer-sticky), .post-content > *, .bundle-landing-course-details-dialog-section-container, .bundle-landing-toc-entry-section, .bundle-sidebar-card');
+  var vh = window.innerHeight;
+  var toObserve = [];
+
+  fadeSections.forEach(function (section) {
+    if (section.getBoundingClientRect().top < vh) return;
+    toObserve.push(section);
+  });
+
+  if (!toObserve.length) return;
+  toObserve.forEach(function (section) { section.classList.add('fade-section'); });
+
+  var fadeObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('fade-in');
+        fadeObserver.unobserve(entry.target);
+      }
     });
-  } else {
-    fadeSections.forEach(function (section) { section.classList.add('fade-section'); });
-    var fadeObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('fade-in');
-          fadeObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0, rootMargin: '0px 0px -5% 0px' });
-    fadeSections.forEach(function (section) { fadeObserver.observe(section); });
-  }
+  }, { threshold: 0, rootMargin: '0px 0px -5% 0px' });
+
+  toObserve.forEach(function (section) { fadeObserver.observe(section); });
 })();
 </script>

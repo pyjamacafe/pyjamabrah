@@ -1346,14 +1346,3 @@ a.bundle-course-card-showcase:hover {
 .bundle-landing-general-info-container > svg.bi {
   margin-right: 0.25em;
 }
-
-/* Skip offscreen layout/paint for large expanded curriculum & FAQ trees */
-.bundle-landing-course-details {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 500px;
-}
-
-.bundle-landing-faqs {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 800px;
-}
